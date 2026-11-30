@@ -1,6 +1,6 @@
 /* XEM ẢNH TOÀN MÀN HÌNH: vuốt/phím mũi tên để chuyển, lăn chuột hoặc chụm tay để phóng (1x-4x), kéo khi đã phóng. */
 App.initLightbox = () => {
-  const imgs = CONFIG.album;
+  const imgs = App.photos;
   let box = null, index = 0, zoom = 1, pan = { x: 0, y: 0 };
 
   const stageImg = () => App.$('.lb-image', box);

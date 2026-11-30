@@ -136,22 +136,33 @@
       </div>
     </section>`;
 
+  /* Danh sách phẳng cho khung xem ảnh: 2 ảnh đầu rồi tới từng chương */
+  App.photos = [...C.album.cover, ...C.album.chapters.flatMap((ch) => ch.photos.map((p) => p[1]))];
+
   const gallery = () => {
-    const all = C.album, grid = all.slice(2);
-    if (!all.length) return '';
-    const big = (i, tilt) => `
-      <button type="button" class="gallery-image ${tilt}" data-photo="${i % all.length}" aria-label="Xem ảnh ${i + 1} trong album">
-        <div class="gallery-image-crop">${photo(all[i % all.length], 'Ảnh cưới')}</div></button>`;
-    const film = (hidden) => `
+    if (!App.photos.length) return '';
+    const { cover, film, chapters } = C.album;
+    const big = (i, tilt) => !cover[i] ? '' : `
+      <button type="button" class="gallery-image ${tilt}" data-photo="${i}" aria-label="Xem ảnh ${i + 1} trong album">
+        <div class="gallery-image-crop">${photo(cover[i], 'Ảnh cưới')}</div></button>`;
+    const strip = (hidden) => `
       <div class="film-sequence" ${hidden ? 'aria-hidden="true"' : ''}>
-        ${Array.from({ length: 5 }, (_, i) => `<div>${photo(grid[i % grid.length], '')}</div>`).join('')}
+        ${film.map((src) => `<div>${photo(src, '')}</div>`).join('')}
       </div>`;
+    let n = cover.length;
+    const cell = ([size, src, zoom = 1], i) => {
+      const [fx, fy] = C.focus[src.split('/').pop()] || [0.5, 0.5];
+      return `
+        <button type="button" class="photo photo-${size}" data-photo="${n++}" aria-label="Xem ảnh ${n} trong album"
+          style="--gb-reveal-item-delay:${Math.min(180 * Math.floor(i / 2), 900)}ms;--zoom:${Number(zoom)};--focus:${fx * 100}% ${fy * 100}%">${photo(src, 'Khoảnh khắc ' + n)}</button>`;
+    };
+    const chapter = (ch) => `<div class="chapter chapter-${ch.tone}">${reveal('stagger', 0, 1750, 'photo-grid', ch.photos.map(cell).join(''))}</div>`;
     return `
     <section class="card-section gallery-section card-gallery">
-      ${grid.length ? reveal('film-roll', 0, 2200, 'film-reveal', `
+      ${film.length ? reveal('film-roll', 0, 2200, 'film-reveal', `
         <div class="film-frame">
           <img class="film-overlay" src="assets/theme/film.png" alt="">
-          <div class="film-images">${film(false)}${film(true)}</div>
+          <div class="film-images">${strip(false)}${strip(true)}</div>
         </div>`) : ''}
       <div class="gallery-header">
         <div class="gallery-person gallery-person-left">
@@ -164,9 +175,7 @@
         </div>
       </div>
       <div class="gallery-header-background"></div>
-      ${grid.length ? reveal('stagger', 0, 1750, 'photo-grid', grid.map((src, i) => `
-        <button type="button" class="photo" data-photo="${i + 2}" aria-label="Xem ảnh ${i + 3} trong album"
-          style="--gb-reveal-item-delay:${Math.min(180 * Math.floor(i / 2), 900)}ms">${photo(src, 'Khoảnh khắc ' + (i + 3))}</button>`).join('')) : ''}
+      ${chapters.map(chapter).join('')}
     </section>`;
   };
 

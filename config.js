@@ -72,10 +72,42 @@ window.CONFIG = {
     brideImage: 'assets/images/bride.jpg',
   },
 
-  /* ---------- Album: 2 ảnh đầu là ảnh lớn, 5 ảnh kế chạy trên cuộn phim, từ ảnh 3 vào lưới ----------
-     Có thể thay bằng danh sách: ['assets/images/a.jpg', 'assets/images/b.jpg', ...] */
-  album: Array.from({ length: 20 }, (_, i) =>
-    'assets/images/album-' + String(i + 1).padStart(2, '0') + '.jpg'),
+  /* ---------- Album ----------
+     cover    = 2 ảnh nghiêng đầu album
+     film     = ảnh trên cuộn phim (ảnh ngang, cận mặt)
+     chapters = các chương ảnh. Mỗi ảnh: [khổ, file, phóng]
+       full  = cả hàng              half = nửa hàng (đi theo cặp)
+       arch  = khung vòm cả hàng    big  = ảnh lớn bên trái + 2 small bên phải
+       bigR  = ảnh lớn bên phải + 2 small bên trái (ghi bigR trước, rồi 2 small)
+       phóng = cắt cận quanh điểm lấy nét (1.5 = phóng 150%); bấm xem lớn vẫn là ảnh đầy đủ
+     tone: 'light' nền giấy · 'red' nền đỏ rượu */
+  album: {
+    cover: ['assets/images/vuon-12.jpg', 'assets/images/studio-13.jpg'],
+    film: [1, 2, 3, 4, 5, 6].map((n) => `assets/images/film-${n}.jpg`),
+    chapters: [
+      { tone: 'light', photos: [
+        ['full', 'assets/images/vuon-01.jpg'],
+        ['half', 'assets/images/vuon-02.jpg', 1.2], ['half', 'assets/images/vuon-03.jpg', 1.1],
+        ['big', 'assets/images/vuon-04.jpg'], ['small', 'assets/images/vuon-05.jpg', 1.35], ['small', 'assets/images/vuon-06.jpg', 1.3],
+        ['arch', 'assets/images/vuon-07.jpg'],
+        ['half', 'assets/images/vuon-09.jpg'], ['half', 'assets/images/vuon-08.jpg'],
+        ['half', 'assets/images/vuon-10.jpg', 1.35], ['half', 'assets/images/vuon-11.jpg', 1.15],
+      ] },
+      { tone: 'light', photos: [
+        ['full', 'assets/images/studio-01.jpg'],
+        ['half', 'assets/images/studio-02.jpg', 1.5], ['half', 'assets/images/studio-03.jpg', 1.35],
+        ['big', 'assets/images/studio-04.jpg'], ['small', 'assets/images/studio-05.jpg', 1.6], ['small', 'assets/images/studio-06.jpg', 1.5],
+        ['arch', 'assets/images/studio-12.jpg'],
+        ['half', 'assets/images/studio-07.jpg', 1.35], ['half', 'assets/images/studio-08.jpg', 1.35],
+        ['bigR', 'assets/images/studio-09.jpg', 1.08], ['small', 'assets/images/studio-10.jpg', 1.5], ['small', 'assets/images/studio-11.jpg', 1.4],
+      ] },
+      { tone: 'red', photos: [
+        ['arch', 'assets/images/do-01.jpg'],
+        ['half', 'assets/images/do-02.jpg', 1.25], ['half', 'assets/images/do-03.jpg', 1.25],
+        ['half', 'assets/images/do-04.jpg'], ['half', 'assets/images/do-05.jpg'],
+      ] },
+    ],
+  },
 
   /* ---------- Sổ lưu bút / Xác nhận / Mừng cưới / Kết ---------- */
   guestbook: {
@@ -117,7 +149,7 @@ window.CONFIG = {
 
     // Hạt rơi: 'hearts' | 'petals' | 'rings' | 'butterflies' | 'snow' | 'stars' | 'leaves' | 'none'
     // colors / count: null = dùng mặc định của từng kiểu trong js/effects.js
-    falling: { type: 'hearts', colors: ['#4d86b6', '#6a9fcc', '#3b6f9f', '#86b2d6'], count: null },
+    falling: { type: 'hearts', colors: ['#8ea2d6', '#b0a3dc', '#6a9fcc', '#c9bfe8'], count: null },
 
     // Tự cuộn, px mỗi giây (chậm 20 · vừa 35 · nhanh 60).
     // Khách chạm/cuộn thì dừng, sau resumeAfter ms lại chạy tiếp.
@@ -126,18 +158,32 @@ window.CONFIG = {
 
   /* ---------- Điểm lấy nét [ngang, dọc] từ 0 đến 1, để ảnh không bị cắt mất mặt ---------- */
   focus: {
-    'hero.jpg': [0.4606, 0.3316], 'save-the-date.jpg': [0.4477, 0.3761],
-    'envelope-1.jpg': [0.5056, 0.3575], 'envelope-2.jpg': [0.4929, 0.3344],
-    'groom.jpg': [0.5356, 0.5332], 'bride.jpg': [0.5, 0.5835], 'footer.jpg': [0.504, 0.253],
-    'album-01.jpg': [0.5178, 0.3242], 'album-02.jpg': [0.5198, 0.3646],
-    'album-03.jpg': [0.4269, 0.3842], 'album-04.jpg': [0.5106, 0.3063],
-    'album-05.jpg': [0.5208, 0.3224], 'album-06.jpg': [0.5049, 0.3359],
-    'album-07.jpg': [0.4963, 0.3083], 'album-08.jpg': [0.4783, 0.3061],
-    'album-09.jpg': [0.4998, 0.3795], 'album-10.jpg': [0.4531, 0.3354],
-    'album-11.jpg': [0.5415, 0.3318], 'album-12.jpg': [0.4644, 0.3162],
-    'album-13.jpg': [0.5158, 0.2003], 'album-14.jpg': [0.5, 0.5],
-    'album-15.jpg': [0.5, 0.5], 'album-16.jpg': [0.4723, 0.2345],
-    'album-17.jpg': [0.4763, 0.3953], 'album-18.jpg': [0.5198, 0.361],
-    'album-19.jpg': [0.4644, 0.4111], 'album-20.jpg': [0.4881, 0.4032],
+    'hero.jpg': [0.5, 0.5],
+    'save-the-date.jpg': [0.5, 0.2],
+    'footer.jpg': [0.5, 0.3],
+    'vuon-12.jpg': [0.46, 0.36],
+    'studio-13.jpg': [0.5, 0.36],
+    'vuon-01.jpg': [0.5, 0.62],
+    'vuon-02.jpg': [0.5, 0.42],
+    'vuon-03.jpg': [0.5, 0.4],
+    'vuon-05.jpg': [0.5, 0.38],
+    'vuon-06.jpg': [0.5, 0.35],
+    'vuon-07.jpg': [0.5, 0.6],
+    'vuon-10.jpg': [0.52, 0.3],
+    'vuon-11.jpg': [0.53, 0.35],
+    'studio-01.jpg': [0.5, 0.45],
+    'studio-02.jpg': [0.42, 0.32],
+    'studio-03.jpg': [0.45, 0.32],
+    'studio-05.jpg': [0.46, 0.34],
+    'studio-06.jpg': [0.44, 0.32],
+    'studio-07.jpg': [0.5, 0.32],
+    'studio-08.jpg': [0.5, 0.3],
+    'studio-09.jpg': [0.5, 0.3],
+    'studio-10.jpg': [0.45, 0.32],
+    'studio-11.jpg': [0.45, 0.3],
+    'studio-12.jpg': [0.5, 0.5],
+    'do-01.jpg': [0.5, 0.4],
+    'do-02.jpg': [0.52, 0.42],
+    'do-03.jpg': [0.52, 0.42],
   },
 };

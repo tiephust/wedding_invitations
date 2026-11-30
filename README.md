@@ -19,6 +19,7 @@ Tham số link: `?khach=Anh+Nam` (tên khách), `?ben=trai` hoặc `?ben=gai` (t
 |---|---|
 | Chữ, ngày giờ, địa chỉ, ảnh, nhạc, bật/tắt và tốc độ hiệu ứng | `config.js` |
 | Thứ tự, bố cục, kiểu hiện của từng phần | `js/render.js` |
+| Bố cục theo bộ ảnh, bo góc ảnh (`--photo-radius`) | `css/layout.css` |
 | Màu, cỡ chữ, khoảng cách, keyframes | `css/theme.css` |
 | Nút nhạc, xem ảnh, bao lì xì, hộp QR | `css/ui.css` |
 | Ảnh / nhạc / hoạ tiết / font | `assets/` (ghi đè cùng tên là xong) |
@@ -32,7 +33,7 @@ Tham số link: `?khach=Anh+Nam` (tên khách), `?ben=trai` hoặc `?ben=gai` (t
 |---|---|---|---|
 | Mở màn | Hai cánh thiệp trượt ra 4s, trễ 0.5s, rồi bị gỡ | `opening.js` | `.card-side`, `cloudslide-in-*` |
 | Hiện khi cuộn | IntersectionObserver 8% → `reveal-ready` → `is-visible` → `reveal-settled` | `reveal.js` | `.reveal-*` |
-| Cuộn phim | 2 dải ảnh giống nhau chạy vô hạn 19s | – | `g4-film-scroll` |
+| Cuộn phim | 6 ảnh `album.film`, 2 dải giống nhau chạy vô hạn 19s | – | `g4-film-scroll` |
 | Hạt rơi | Canvas, 7 kiểu | `effects.js` | `#falling` |
 | Tự cuộn | 35px/s, khách chạm thì nghỉ 3s | `autoscroll.js` | – |
 | Nhạc | Phát ở thao tác đầu tiên, dừng khi ẩn tab | `music.js` | `.music-*` |
