@@ -6,6 +6,7 @@ window.CONFIG = {
   /* ---------- Cô dâu chú rể ---------- */
   groom: 'Quang Minh',
   bride: 'Hoàng Thảo',
+  monogram: ['T', 'A'], // chữ lồng trên tem, nhãn, logo. Con dấu là ảnh: vẽ lại bằng tools/con-dau.html
   pageTitle: 'THIỆP MỜI CƯỚI QUANG MINH & HOÀNG THẢO',
 
   /* ---------- Màn đầu ---------- */
@@ -29,10 +30,12 @@ window.CONFIG = {
     groom: {
       label: 'Nhà trai', father: 'Nguyễn Quang Trích', mother: 'Nguyễn Thị Hằng',
       address: 'Số nhà 70, Khu Phố Giang Liễu, Phường Phương Liễu, Thành Phố Bắc Ninh',
+      map: '', // link Google Maps; để '' thì tự tìm theo địa chỉ trên
     },
     bride: {
       label: 'Nhà gái', father: 'Hoàng Văn Đức', mother: 'Hoàng Thị Minh Thuận',
       address: 'Số nhà 70 Nguyễn Thuyên, Phường Nam Sơn, Thành phố Bắc Ninh',
+      map: "https://www.google.com/maps/place/21%C2%B008'09.2%22N+106%C2%B007'44.7%22E/@21.1358901,106.129072,960m/data=!3m2!1e3!4b1!4m4!3m3!8m2!3d21.1358901!4d106.129072",
     },
   },
 
@@ -75,34 +78,36 @@ window.CONFIG = {
   /* ---------- Album ----------
      cover    = 2 ảnh nghiêng đầu album
      film     = ảnh trên cuộn phim (ảnh ngang, cận mặt)
-     chapters = các chương ảnh. Mỗi ảnh: [khổ, file, phóng]
+     chapters = các chương ảnh. Mỗi ảnh: [khổ, file, phóng, kiểu mở]
        full  = cả hàng              half = nửa hàng (đi theo cặp)
        arch  = khung vòm cả hàng    big  = ảnh lớn bên trái + 2 small bên phải
        bigR  = ảnh lớn bên phải + 2 small bên trái (ghi bigR trước, rồi 2 small)
        phóng = cắt cận quanh điểm lấy nét (1.5 = phóng 150%); bấm xem lớn vẫn là ảnh đầy đủ
+       kiểu mở = 'hoa' tulip nở · 'phac' bút chì vẽ rồi lên màu (chạy tools/ve-chi.py cho ảnh đó) · 'lat' ô gạch lật · 'voan' vén khăn voan · 'quat' quạt gấp lại lộ ảnh (nên dùng cho full, arch; mỗi kiểu một lần)
+     scene: cảnh chạy trước chương: 'cau' cầu Ô Thước · 'den' thả đèn trời (bỏ scene = không có)
      tone: 'light' nền giấy · 'red' nền đỏ rượu */
   album: {
     cover: ['assets/images/vuon-12.jpg', 'assets/images/studio-13.jpg'],
     film: [1, 2, 3, 4, 5, 6].map((n) => `assets/images/film-${n}.jpg`),
     chapters: [
       { tone: 'light', photos: [
-        ['full', 'assets/images/vuon-01.jpg'],
+        ['full', 'assets/images/vuon-01.jpg', 1, 'hoa'],
         ['half', 'assets/images/vuon-02.jpg', 1.2], ['half', 'assets/images/vuon-03.jpg', 1.1],
         ['big', 'assets/images/vuon-04.jpg'], ['small', 'assets/images/vuon-05.jpg', 1.35], ['small', 'assets/images/vuon-06.jpg', 1.3],
-        ['arch', 'assets/images/vuon-07.jpg'],
+        ['arch', 'assets/images/vuon-07.jpg', 1, 'phac'],
         ['half', 'assets/images/vuon-09.jpg'], ['half', 'assets/images/vuon-08.jpg'],
         ['half', 'assets/images/vuon-10.jpg', 1.35], ['half', 'assets/images/vuon-11.jpg', 1.15],
       ] },
-      { tone: 'light', photos: [
-        ['full', 'assets/images/studio-01.jpg'],
+      { tone: 'light', scene: 'cau', photos: [
+        ['full', 'assets/images/studio-01.jpg', 1, 'lat'],
         ['half', 'assets/images/studio-02.jpg', 1.5], ['half', 'assets/images/studio-03.jpg', 1.35],
         ['big', 'assets/images/studio-04.jpg'], ['small', 'assets/images/studio-05.jpg', 1.6], ['small', 'assets/images/studio-06.jpg', 1.5],
-        ['arch', 'assets/images/studio-12.jpg'],
+        ['arch', 'assets/images/studio-12.jpg', 1, 'voan'],
         ['half', 'assets/images/studio-07.jpg', 1.35], ['half', 'assets/images/studio-08.jpg', 1.35],
         ['bigR', 'assets/images/studio-09.jpg', 1.08], ['small', 'assets/images/studio-10.jpg', 1.5], ['small', 'assets/images/studio-11.jpg', 1.4],
       ] },
-      { tone: 'red', photos: [
-        ['arch', 'assets/images/do-01.jpg'],
+      { tone: 'red', scene: 'den', photos: [
+        ['arch', 'assets/images/do-01.jpg', 1, 'quat'],
         ['half', 'assets/images/do-02.jpg', 1.25], ['half', 'assets/images/do-03.jpg', 1.25],
         ['half', 'assets/images/do-04.jpg'], ['half', 'assets/images/do-05.jpg'],
       ] },
@@ -137,19 +142,33 @@ window.CONFIG = {
 
   /* ---------- HIỆU ỨNG & CHUYỂN CẢNH ---------- */
   effects: {
-    // Hai cánh thiệp trượt mở màn (ms)
-    opening: { enabled: true, delay: 500, duration: 4000, easing: 'ease-out' },
+    // Màn mở: cảnh 3D -> phong thư -> thiệp. Xem thử nhanh: thêm ?mo=chim | cay | tim vào link
+    //   style: 'chim' (đôi chim liền cánh) | 'cay' (cây liền cành, tán trái tim) | 'tim' (hai luồng sáng thành tim)
+    //   words: hai câu hiện trong cảnh 3D ('' = ẩn) · labelMs: thời gian cho xem mặt ghi tên khách
+    //   autoOpenAfter: khách không chạm thì tự mở sau ngần ấy ms (0 = luôn chờ chạm)
+    opening: {
+      enabled: true, style: 'chim', labelMs: 1300, autoOpenAfter: 9000,
+      words: ['Chim liền cánh, cây liền cành', 'Một sợi tơ hồng\ntrọn đời trọn kiếp'],
+    },
 
     // Hiện dần khi cuộn. speed: 1 = như gốc, 2 = nhanh gấp đôi, 0.5 = chậm một nửa.
     // Kiểu + thời gian của từng phần tử nằm trong js/render.js (hàm reveal).
     reveal: { enabled: true, speed: 1, threshold: 0.08, rootMargin: '0px 0px -8% 0px' },
 
-    // Cuộn phim: số giây chạy hết một vòng (nhỏ = nhanh)
+    // Cảnh riêng: để false là tắt
+    scenes: {
+      cau: { enabled: true, words: 'Ngàn năm một nhịp cầu duyên' },
+      den: { enabled: true, words: 'Chạm để thả đèn chúc phúc', wishes: ['Trăm năm hạnh phúc', 'Bình an bên nhau', 'Sớm có tin vui', 'Đầu bạc răng long', 'Mãi yêu như ngày đầu', 'Vạn sự như ý'] },
+      buom: true,    // đôi bướm ở phần cô dâu chú rể
+      phaoHoa: true, // pháo hoa trang kết
+    },
+
+    // Vòng phim: nhỏ = quay nhanh
     filmSeconds: 19,
 
-    // Hạt rơi: 'hearts' | 'petals' | 'rings' | 'butterflies' | 'snow' | 'stars' | 'leaves' | 'none'
+    // Hạt rơi: 'tulips' | 'hearts' | 'petals' | 'rings' | 'butterflies' | 'snow' | 'stars' | 'leaves' | 'none'
     // colors / count: null = dùng mặc định của từng kiểu trong js/effects.js
-    falling: { type: 'hearts', colors: ['#8ea2d6', '#b0a3dc', '#6a9fcc', '#c9bfe8'], count: null },
+    falling: { type: 'tulips', colors: null, count: null },
 
     // Tự cuộn, px mỗi giây (chậm 20 · vừa 35 · nhanh 60).
     // Khách chạm/cuộn thì dừng, sau resumeAfter ms lại chạy tiếp.

@@ -11,7 +11,7 @@ HTML/CSS/JS thuần, không cần cài thư viện hay build.
 
 Xem từ điện thoại cùng wifi (cmd): `set "HOST=0.0.0.0" && node server.js`, rồi mở `http://<IP máy tính>:8080`.
 
-Tham số link: `?khach=Anh+Nam` (tên khách), `?ben=trai` hoặc `?ben=gai` (tab mở sẵn).
+Tham số link: `?khach=Anh+Nam` (tên khách, in cả lên nhãn phong thư), `?mo=chim|cay|tim` (thử cảnh mở 3D), `?ben=trai` hoặc `?ben=gai` (tab mở sẵn).
 
 ## Sửa gì ở đâu
 
@@ -20,7 +20,11 @@ Tham số link: `?khach=Anh+Nam` (tên khách), `?ben=trai` hoặc `?ben=gai` (t
 | Chữ, ngày giờ, địa chỉ, ảnh, nhạc, bật/tắt và tốc độ hiệu ứng | `config.js` |
 | Thứ tự, bố cục, kiểu hiện của từng phần | `js/render.js` |
 | Bố cục theo bộ ảnh, bo góc ảnh (`--photo-radius`) | `css/layout.css` |
-| Màu, cỡ chữ, khoảng cách, keyframes | `css/theme.css` |
+| Màu, hoa, vé sự kiện, lịch, lì xì, kiểu hiện ảnh | `css/identity.css` |
+| Màn mở thiệp | `css/opening.css`, `js/opening.js`, `js/intro3d.js` |
+| Con dấu T&A | mở `tools/con-dau.html`, tải ảnh, chép đè `assets/theme/seal.webp`; đổi `monogram` trong `config.js` |
+| Hoa phác thảo | `js/flora.js` (mục `ART`) |
+| Khoảng cách, bố cục nền | `css/theme.css` |
 | Nút nhạc, xem ảnh, bao lì xì, hộp QR | `css/ui.css` |
 | Ảnh / nhạc / hoạ tiết / font | `assets/` (ghi đè cùng tên là xong) |
 | Lời chúc cũ | `data/guestbook-seed.js` |
@@ -31,10 +35,15 @@ Tham số link: `?khach=Anh+Nam` (tên khách), `?ben=trai` hoặc `?ben=gai` (t
 
 | Hiệu ứng | Cách hoạt động | JS | CSS |
 |---|---|---|---|
-| Mở màn | Hai cánh thiệp trượt ra 4s, trễ 0.5s, rồi bị gỡ | `opening.js` | `.card-side`, `cloudslide-in-*` |
+| Cảnh 3D | Hạt sáng dựng đôi chim → tụ thành nhẫn → tơ hồng uốn ∞ → thu về con dấu | `intro3d.js` + `vendor/three.min.js` | `.op-gl` |
+| Phong thư | Nhãn tên khách → lật → chạm dấu: tơ tuột, nắp mở mang theo con dấu, thiệp rút lên, hai cánh mở ra màn đầu | `opening.js` | `opening.css` |
+| Sợi tơ hồng | Nối hai nhà, vẽ theo cuộn trang (chỉ một chỗ): `App.thread('heart')` | `thread.js` | `.thread` |
+| Hoa tự phác | Vẽ từng nét khi vào khung nhìn | `flora.js` | `.flora` |
+| Cảnh riêng | Đôi bướm, cầu Ô Thước, đèn trời, pháo hoa; ảnh lớn mở kiểu tulip / nét chì / ô gạch / khăn voan / quạt | `scenes.js`, `sketch.js` | `scenes.css` |
+| Ảnh album | Ảnh đôi khép như cửa, ảnh lệch lật trang | `reveal.js` | `.reveal-ph` |
 | Hiện khi cuộn | IntersectionObserver 8% → `reveal-ready` → `is-visible` → `reveal-settled` | `reveal.js` | `.reveal-*` |
-| Cuộn phim | 6 ảnh `album.film`, 2 dải giống nhau chạy vô hạn 19s | – | `g4-film-scroll` |
-| Hạt rơi | Canvas, 7 kiểu | `effects.js` | `#falling` |
+| Vòng phim | Cuộn phim khép vòng 3D, khung và lỗ răng cùng quay; vuốt để xoay | `film.js` | `.film-ring` |
+| Hạt rơi | Canvas, 8 kiểu; `App.petals(n)` tung cánh hoa | `effects.js` | `#falling` |
 | Tự cuộn | 35px/s, khách chạm thì nghỉ 3s | `autoscroll.js` | – |
 | Nhạc | Phát ở thao tác đầu tiên, dừng khi ẩn tab | `music.js` | `.music-*` |
 | Đếm ngược | Mỗi giây | `countdown.js` | `.countdown-inner` |
@@ -42,15 +51,15 @@ Tham số link: `?khach=Anh+Nam` (tên khách), `?ben=trai` hoặc `?ben=gai` (t
 | Xem ảnh | Vuốt, phóng 1–4x, kéo, phím tắt | `lightbox.js` | `.lightbox` |
 | Sổ lưu bút | Ký → đặt lên ảnh → viết lời chúc | `guestbook.js` | `.guestbook-*`, `.signature-*` |
 | Xác nhận tham dự | Form, sửa lại được | `rsvp.js` | `.rsvp-*` |
-| Mừng cưới | Bao rung, xu bay, hộp QR | `gift.js` | `gift-shake`, `gift-coin` |
+| Mừng cưới | Bao lì xì 3D rút thẻ QR; nút lì xì cố định kéo rèm đưa thẳng tới | `gift.js` | `.pack`, `.lixi-fab`, `.curtain` |
 
-Kiểu hiện khi cuộn: `fade-up`, `from-left`, `from-right`, `rotate-left`, `rotate-right`, `soft-scale`, `film-roll`, `stagger`.
+Kiểu hiện khi cuộn: `fade-up`, `from-left`, `from-right`, `rotate-left`, `rotate-right`, `soft-scale`, `door-left`, `door-right`, `flip-up`.
 Ví dụ trong `render.js`: `reveal('fade-up', 190, 1700, '', '...')` = trễ 190ms, chạy 1700ms.
 
 ## Lưu ý
 
 - Thư mục chứa mã QR ngân hàng, địa chỉ nhà và lời chúc/chữ ký thật của khách: cân nhắc trước khi đưa lên mạng.
-- Font, hoạ tiết giấy/phong bì thuộc mẫu thiệp của Một Đời, nhạc có bản quyền riêng: kiểm tra quyền nếu phát hành công khai hoặc bán lại.
+- Font Cormorant, Pinyon, Imperial, Monsieur La Doulaise: giấy phép OFL. Three.js: MIT. Viền giấy xé và khung bố cục còn từ mẫu Một Đời, nhạc có bản quyền riêng: kiểm tra quyền nếu phát hành công khai hoặc bán lại.
 - Hosting tĩnh (GitHub Pages, Netlify...) không chạy `server.js`: lời chúc/RSVP của khách chỉ nằm trên máy họ, bạn sẽ không nhận được.
 - `server.js` không có đăng nhập hay chống spam; muốn mở ra internet cần thêm lớp bảo vệ.
 - "Tải ảnh sổ lưu bút" chỉ chạy khi mở qua `chay.bat`.

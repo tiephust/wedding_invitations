@@ -1,5 +1,5 @@
 /* Phần dùng chung: hạt rơi, nút nhạc, xem ảnh, mừng cưới */
-:root{--primary:47 98 140}
+:root{--primary:140 18 38}
 #falling{position:fixed;inset:0;z-index:40;pointer-events:none}
 .family-address{width:100%;margin-top:8px;text-align:center;white-space:pre-line;overflow-wrap:anywhere;font:400 12px/1.55 var(--font-inter);opacity:.72}
 .footer-image{position:absolute;inset:0;width:100%;height:100%}
@@ -20,7 +20,7 @@
 /* ---------- Hộp mừng cưới ---------- */
 .gift{position:relative;overflow:hidden;padding:45px 28px 55px;text-align:center;
   background:linear-gradient(rgba(255,253,249,.68),rgba(255,253,249,.68)),var(--gb-paper-base) center/contain repeat-y,#fcfcfa}
-.gift-title{color:#928362;font-family:var(--font-g4-high-spirited);font-size:60px;font-weight:500;line-height:1.2}
+.gift-title{color:#8c1226;font-family:var(--font-g4-high-spirited);font-size:60px;font-weight:500;line-height:1.2}
 .gift-rule{width:72px;height:1px;margin:13px auto 8px;background:rgba(146,131,98,.55)}
 .gift-body{display:flex;flex-direction:column;align-items:center}
 .spring-ready{opacity:0;transform:translateY(28px)}
@@ -33,7 +33,7 @@
 .gift-shake svg{width:100%;height:100%;filter:drop-shadow(0 20px 13px #00000008) drop-shadow(0 8px 5px #00000014)}
 .gift-coin{position:absolute;pointer-events:none;opacity:0;animation:gift-coin 2.5s ease-out infinite}
 .gift-coin-2{animation-delay:.5s}.gift-coin-3{animation-delay:1s}.gift-coin-4{animation-delay:1.5s}
-.gift-message{max-width:320px;padding:18px 20px 4px;color:#315675;font-size:13px;line-height:1.7;white-space:pre-line;overflow-wrap:break-word}
+.gift-message{max-width:320px;padding:18px 20px 4px;color:#6d3540;font-size:13px;line-height:1.7;white-space:pre-line;overflow-wrap:break-word}
 @keyframes gift-shake{0%,35%,100%{transform:none}5%{transform:rotate(-13deg) scale(1.05)}10%{transform:rotate(11deg) scale(1.05)}
   15%{transform:rotate(-9deg) scale(1.02)}20%{transform:rotate(7deg) scale(1.02)}25%{transform:rotate(-4deg)}30%{transform:rotate(3deg)}}
 @keyframes gift-coin{0%{opacity:0;transform:scale(.4)}15%{opacity:1;transform:translateY(-20px)}
@@ -41,20 +41,20 @@
 
 /* ---------- Hộp thoại QR ---------- */
 .dialog{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.8);animation:ui-fade .2s}
-.dialog-box{position:relative;width:100%;max-width:384px;max-height:90vh;overflow-y:auto;padding:24px;border:1px solid rgb(79 195 220/.42);border-radius:8px;
-  background:#fcfcfa;color:#315675;font-family:var(--font-g4-lora);text-align:center;animation:ui-zoom .2s}
-.dialog-box h3{color:#173754;font-family:var(--font-g4-high-spirited);font-size:60px;line-height:1.2}
+.dialog-box{position:relative;width:100%;max-width:384px;max-height:90vh;overflow-y:auto;padding:24px;border:1px solid rgb(200 120 130/.42);border-radius:8px;
+  background:#fcfcfa;color:#6d3540;font-family:var(--font-g4-lora);text-align:center;animation:ui-zoom .2s}
+.dialog-box h3{color:#43060f;font-family:var(--font-g4-high-spirited);font-size:60px;line-height:1.2}
 .dialog-close{position:absolute;right:16px;top:16px;opacity:.7}
-.dialog-line{display:block;width:80px;height:1px;margin:20px auto 28px;background:linear-gradient(90deg,transparent,#2f628c,transparent)}
+.dialog-line{display:block;width:80px;height:1px;margin:20px auto 28px;background:linear-gradient(90deg,transparent,#8c1226,transparent)}
 .qr-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .qr-grid.single{grid-template-columns:1fr;max-width:220px;margin:auto}
 .qr-item{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0}
-.qr-role{color:#2f628c;font-size:10.5px;font-weight:600;letter-spacing:.26em;text-indent:.26em;text-transform:uppercase}
-.qr-plate{width:100%;padding:6px;border-radius:8px;background:rgb(47 98 140/.05)}
-.qr-plate img{width:100%;padding:8px;border:1px solid rgb(79 195 220/.42);border-radius:6px;background:#fff}
-.qr-download{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 12px;border:1px solid rgba(120,90,70,.28);border-radius:99px;background:#ffffffe6;color:#665047;font-size:11px;font-weight:500;line-height:1;transition:.2s}
+.qr-role{color:#8c1226;font-size:10.5px;font-weight:600;letter-spacing:.26em;text-indent:.26em;text-transform:uppercase}
+.qr-plate{width:100%;padding:6px;border-radius:8px;background:rgb(140 18 38/.05)}
+.qr-plate img{width:100%;padding:8px;border:1px solid rgb(200 120 130/.42);border-radius:6px;background:#fff}
+.qr-download{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 12px;border:1px solid rgba(120,90,70,.28);border-radius:99px;background:#ffffffe6;color:#6d3540;font-size:11px;font-weight:500;line-height:1;transition:.2s}
 .qr-download:hover{transform:translateY(-1px)}
-.qr-name{color:#173754;font-family:var(--font-g4-high-spirited);font-size:24px;line-height:1.25;white-space:nowrap}
+.qr-name{color:#43060f;font-family:var(--font-g4-high-spirited);font-size:24px;line-height:1.25;white-space:nowrap}
 .closing{opacity:0;transition:opacity .2s;pointer-events:none}
 @keyframes ui-fade{from{opacity:0}}
 @keyframes ui-zoom{from{opacity:0;transform:scale(.95)}}

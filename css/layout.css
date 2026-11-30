@@ -6,20 +6,20 @@
 
 /* Ảnh nền sáng trên giấy sáng: viền mảnh + bóng mềm để ảnh không chìm vào nền */
 .gallery-image-crop,.photo{position:relative}
-.gallery-image-crop::after,.envelope-picture::after,.photo::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgb(23 55 84/.09)}
-.envelope-picture{border-radius:6px;box-shadow:0 1px 6px rgb(23 55 84/.3)}
+.gallery-image-crop::after,.envelope-picture::after,.photo::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgb(67 6 15/.09)}
+.envelope-picture{border-radius:6px;box-shadow:0 1px 6px rgb(67 6 15/.3)}
 .envelope-picture > img{border-radius:4px}
-.person-photo,.gallery-image{border-radius:10px;box-shadow:0 0 0 1px rgb(23 55 84/.06),0 10px 24px -8px rgb(23 55 84/.34)}
+.person-photo,.gallery-image{border-radius:10px;box-shadow:0 0 0 1px rgb(67 6 15/.06),0 10px 24px -8px rgb(67 6 15/.34)}
 .person-photo img,.gallery-image-crop{border-radius:5px}
 
 /* ---------- Màn đầu: chữ ở mảng tường trống, người và hoa để nguyên ---------- */
 .hero-section{aspect-ratio:1/2;container-type:inline-size}
 .hero-overlay{inset:auto 0 0;height:64px;background:linear-gradient(rgb(252 252 250/0),#fcfcfa)}
 .hero-section .card-banner-inner{inset:0 0 auto;justify-content:flex-start;padding:clamp(22px,8.7cqw,40px) 16px 0}
-.hero-section .wedding-text{color:#2f628c;text-shadow:none;font-size:clamp(42px,15.2cqw,66px);white-space:nowrap}
-.wedding-name-wrapper{display:flex;flex-direction:column;align-items:center;margin-top:3cqw;color:#173754}
-.hero-section .wedding-name{order:1;color:#173754;font-family:var(--font-g4-ergisa),serif;font-size:calc(clamp(19px,7cqw,34px)*var(--fit-scale,1));letter-spacing:.5px;line-height:1.35}
-.wedding-date{order:2;display:flex;align-items:center;gap:14px;margin-top:4px;color:#2f628c;font-size:clamp(15px,4.3cqw,19px);text-indent:0}
+.hero-section .wedding-text{color:#8c1226;text-shadow:none;font-size:clamp(42px,15.2cqw,66px);white-space:nowrap}
+.wedding-name-wrapper{display:flex;flex-direction:column;align-items:center;margin-top:3cqw;color:#43060f}
+.hero-section .wedding-name{order:1;color:#43060f;font-family:var(--font-g4-ergisa),serif;font-size:calc(clamp(19px,7cqw,34px)*var(--fit-scale,1));letter-spacing:.5px;line-height:1.35}
+.wedding-date{order:2;display:flex;align-items:center;gap:14px;margin-top:4px;color:#8c1226;font-size:clamp(15px,4.3cqw,19px);text-indent:0}
 .wedding-date::before,.wedding-date::after{content:"";width:34px;height:1px;background:currentColor;opacity:.5}
 .hero-tagline{order:3;margin:8px auto 0;color:#3d6f99;font-size:clamp(14px,4.1cqw,18px);text-shadow:none}
 

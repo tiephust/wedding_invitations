@@ -31,6 +31,7 @@ App.initAutoScroll = () => {
     raf = requestAnimationFrame(step);
   }
   const later = () => { clearTimeout(timer); if (!done && opened) timer = setTimeout(start, cfg.resumeAfter); };
+  App.holdScroll = () => { done = true; running = false; clearTimeout(timer); cancelAnimationFrame(raf); }; // dừng hẳn
   function pause() { running = false; cancelAnimationFrame(raf); later(); }
 
   App.on('opened', () => { opened = true; timer = setTimeout(start, cfg.startAfter); });
