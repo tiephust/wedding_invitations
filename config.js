@@ -140,8 +140,8 @@ window.CONFIG = {
   },
 
   /* ---------- Nhạc ---------- */
-  // nhạc cũ vẫn còn: đổi src thành 'assets/audio/music.mp3'
-  music: { enabled: true, src: 'assets/audio/canon.mp3', volume: 0.3, autoPlay: true, startAt: 0 },
+  // bản Canon vẫn còn: đổi src thành 'assets/audio/canon.mp3'
+  music: { enabled: true, src: 'assets/audio/music.mp3', volume: 0.3, autoPlay: true, startAt: 0 },
 
   /* ---------- HIỆU ỨNG & CHUYỂN CẢNH ---------- */
   effects: {
