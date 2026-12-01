@@ -7,6 +7,7 @@ HTML/CSS/JS thuần, không cần cài thư viện hay build.
 | Cách | Làm gì | Lời chúc / RSVP lưu ở đâu |
 |---|---|---|
 | Nhanh | Bấm đúp `index.html` | Trong trình duyệt của máy đó |
+| Online | Dán link Apps Script vào `backend.googleSheet` trong `config.js` (cách tạo: đầu file `tools/google-sheet.gs`) | Google Sheet của bạn |
 | Đầy đủ | Bấm đúp `chay.bat` (cần Node.js), mở http://localhost:8080 | `data/guestbook.json`, `data/rsvp.json` |
 
 Xem từ điện thoại cùng wifi (cmd): `set "HOST=0.0.0.0" && node server.js`, rồi mở `http://<IP máy tính>:8080`.

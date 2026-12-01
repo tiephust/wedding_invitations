@@ -108,6 +108,11 @@ window.CONFIG = {
     ],
   },
 
+  /* ---------- Nơi lưu lời chúc + xác nhận tham dự ----------
+     Dán link .../exec của Google Apps Script (cách tạo: đầu file tools/google-sheet.gs).
+     Để '' thì trên GitHub Pages mỗi máy chỉ thấy lời chúc của chính máy đó. */
+  backend: { googleSheet: 'https://script.google.com/macros/s/AKfycbxF_0siJbSmUzXqLSt7avZMUfbMU-uLRTh8eSw8am_tXa6LeFvk41X9GiXDPYgQ0GuDog/exec' },
+
   /* ---------- Sổ lưu bút / Xác nhận / Mừng cưới / Kết ---------- */
   guestbook: {
     enabled: true,
