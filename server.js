@@ -59,7 +59,7 @@ function serve(req, res, url) {
   if (url === '/') url = '/index.html';
   const file = path.normalize(path.join(ROOT, url)), rel = path.relative(ROOT, file).replace(/\\/g, '/');
   // Chỉ phục vụ file của thiệp; không lộ data/*.json, server.js...
-  const allowed = ['index.html', 'config.js', 'data/guestbook-seed.js'].includes(rel) || /^(css|js|assets)\//.test(rel);
+  const allowed = ['index.html', 'config.js', 'data/guestbook-seed.js', 'data/sketch.js'].includes(rel) || /^(css|js|assets)\//.test(rel);
   if (!allowed || !fs.existsSync(file) || !fs.statSync(file).isFile()) { res.writeHead(404); return res.end('Not found'); }
   const size = fs.statSync(file).size, head = { 'Content-Type': TYPES[path.extname(file).toLowerCase()] || 'application/octet-stream', 'Accept-Ranges': 'bytes', 'Cache-Control': 'no-cache' };
   const m = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range || ''); // cần cho nhạc trên iPhone
