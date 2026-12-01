@@ -19,7 +19,7 @@ window.CONFIG = {
   /* ---------- Đếm ngược: YYYY-MM-DD, HH:mm (giờ Việt Nam) ---------- */
   countdown: {
     date: '2026-12-27',
-    time: '08:00',
+    time: '13:00',
     heading: 'We will become\nHusband and wife in',
     envelopeImages: ['assets/images/envelope-1.jpg', 'assets/images/envelope-2.jpg'],
   },
@@ -50,18 +50,18 @@ window.CONFIG = {
     firstSide: 'bride',
     events: {
       bride: [
-        { name: 'Tiệc Nhà Gái', date: '2026-12-26', time: '17:00', featured: false,
+        { name: 'Tiệc Nhà Gái', date: '2026-12-26', time: '16:00', featured: false,
           location: 'Mai Thôn - Chi Lăng - Bắc Ninh',
           map: 'https://maps.app.goo.gl/WEYtUJwkaTw874HA8?g_st=iz' },
-        { name: 'Lễ Vu Quy', date: '2026-12-27', time: '08:00', featured: true,
+        { name: 'Lễ Vu Quy', date: '2026-12-27', time: '13:00', featured: true,
           location: 'Mai Thôn - Chi Lăng - Bắc Ninh',
           map: 'https://maps.app.goo.gl/WEYtUJwkaTw874HA8?g_st=iz' },
       ],
       groom: [
-        { name: 'Tiệc Nhà Trai', date: '2026-12-26', time: '17:00', featured: false,
+        { name: 'Tiệc Nhà Trai', date: '2026-12-26', time: '16:00', featured: false,
           location: 'Lựa - Quế Võ - Bắc Ninh',
           map: 'https://maps.app.goo.gl/h7o54K1ETWHiqdzq6?g_st=iz' },
-        { name: 'Lễ Thành Hôn', date: '2026-12-27', time: '08:00', featured: true,
+        { name: 'Lễ Thành Hôn', date: '2026-12-27', time: '13:00', featured: true,
           location: 'Lựa - Quế Võ - Bắc Ninh',
           map: 'https://maps.app.goo.gl/h7o54K1ETWHiqdzq6?g_st=iz' },
       ],
