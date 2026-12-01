@@ -145,12 +145,12 @@ window.CONFIG = {
 
   /* ---------- HIỆU ỨNG & CHUYỂN CẢNH ---------- */
   effects: {
-    // Màn mở: cảnh 3D -> phong thư -> thiệp. Xem thử nhanh: thêm ?mo=chim | cay | tim vào link
+    // Màn mở: cảnh 3D -> cửa kéo -> thiệp. Xem thử nhanh: thêm ?mo=chim | cay | tim vào link
     //   style: 'chim' (đôi chim liền cánh) | 'cay' (cây liền cành, tán trái tim) | 'tim' (hai luồng sáng thành tim)
-    //   words: hai câu hiện trong cảnh 3D ('' = ẩn) · labelMs: thời gian cho xem mặt ghi tên khách
-    //   autoOpenAfter: khách không chạm thì tự mở sau ngần ấy ms (0 = luôn chờ chạm)
+    //   words: hai câu hiện trong cảnh 3D ('' = ẩn) · sceneSpeed: tốc độ chim bay (1 = chuẩn, 1.2 = nhanh hơn 20%)
+    //   autoOpenAfter: khách không chạm thì cửa tự kéo sau ngần ấy ms (0 = luôn chờ chạm) · doorMs: thời gian kéo cửa
     opening: {
-      enabled: true, style: 'chim', labelMs: 1300, autoOpenAfter: 9000,
+      enabled: true, style: 'chim', sceneSpeed: 1, autoOpenAfter: 2500, doorMs: 1900,
       words: ['Chim liền cánh, cây liền cành', 'Một sợi tơ hồng\ntrọn đời trọn kiếp'],
     },
 

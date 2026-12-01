@@ -12,7 +12,13 @@ var CHUNK = 45000; // một ô chứa tối đa 50.000 ký tự
 
 function sheet_(name, head) {
   var ss = SpreadsheetApp.getActiveSpreadsheet(), s = ss.getSheetByName(name);
-  if (!s) { s = ss.insertSheet(name); s.appendRow(head); s.setFrozenRows(1); }
+  if (!s) s = ss.insertSheet(name);
+  var first = s.getLastRow() ? String(s.getRange(1, 1).getValue()) : '';
+  if (first !== head[0]) { // chưa có hoặc lỡ xoá dòng tiêu đề: tự thêm lại, không để mất dòng dữ liệu đầu
+    if (first) s.insertRowBefore(1);
+    s.getRange(1, 1, 1, head.length).setValues([head]);
+    s.setFrozenRows(1);
+  }
   return s;
 }
 function rows_(s) { var v = s.getDataRange().getValues(); v.shift(); return v; }
@@ -28,6 +34,10 @@ function wish_(r) {
 function ben_(side) { return side === 'bride' ? 'Nhà gái' : 'Nhà trai'; }
 
 function doGet() {
+  var lock = LockService.getScriptLock();
+  try { lock.waitLock(20000); return list_(); } finally { lock.releaseLock(); }
+}
+function list_() {
   return json_({ ok: true, wishes: rows_(sheet_('LoiChuc', WISH)).filter(function (r) { return r[0]; }).map(wish_) });
 }
 

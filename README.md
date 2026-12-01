@@ -12,7 +12,7 @@ HTML/CSS/JS thuần, không cần cài thư viện hay build.
 
 Xem từ điện thoại cùng wifi (cmd): `set "HOST=0.0.0.0" && node server.js`, rồi mở `http://<IP máy tính>:8080`.
 
-Tham số link: `?khach=Anh+Nam` (tên khách, in cả lên nhãn phong thư), `?mo=chim|cay|tim` (thử cảnh mở 3D), `?ben=trai` hoặc `?ben=gai` (tab mở sẵn).
+Tham số link: `?khach=Anh+Nam` (tên khách, in cả lên cửa), `?mo=chim|cay|tim` (thử cảnh mở 3D), `?ben=trai` hoặc `?ben=gai` (tab mở sẵn).
 
 ## Sửa gì ở đâu
 
@@ -36,8 +36,8 @@ Tham số link: `?khach=Anh+Nam` (tên khách, in cả lên nhãn phong thư), `
 
 | Hiệu ứng | Cách hoạt động | JS | CSS |
 |---|---|---|---|
-| Cảnh 3D | Hạt sáng dựng đôi chim → tụ thành nhẫn → tơ hồng uốn ∞ → thu về con dấu | `intro3d.js` + `vendor/three.min.js` | `.op-gl` |
-| Phong thư | Nhãn tên khách → lật → chạm dấu: tơ tuột, nắp mở mang theo con dấu, thiệp rút lên, hai cánh mở ra màn đầu | `opening.js` | `opening.css` |
+| Cảnh 3D | Hạt sáng dựng đôi chim → tan thành vệt sáng dọc | `intro3d.js` + `vendor/three.min.js` | `.op-gl` |
+| Cửa kéo | Hai cánh khép lại, đóng dấu; chạm hoặc vuốt thì kéo sang hai bên lộ trang thật | `opening.js` | `opening.css` |
 | Sợi tơ hồng | Nối hai nhà, vẽ theo cuộn trang (chỉ một chỗ): `App.thread('heart')` | `thread.js` | `.thread` |
 | Hoa tự phác | Vẽ từng nét khi vào khung nhìn | `flora.js` | `.flora` |
 | Cảnh riêng | Đôi bướm, cầu Ô Thước, đèn trời, pháo hoa; ảnh lớn mở kiểu tulip / nét chì / ô gạch / khăn voan / quạt | `scenes.js`, `sketch.js` | `scenes.css` |

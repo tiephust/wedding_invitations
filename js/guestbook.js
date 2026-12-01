@@ -228,6 +228,22 @@ App.initGuestbook = () => {
   }
 
   drawBoard(); drawFlow(); drawList();
-  App.store.listWishes().then((w) => { wishes = w; drawBoard(); if (!step) drawFlow(); drawList(); })
-    .catch(() => { wishes = []; drawBoard(); drawList(); });
+  /* ---------- Lấy lời chúc mới nhất: lúc mở trang, khi cuộn tới sổ, khi quay lại tab, và mỗi 45 giây nếu đang nhìn thấy sổ ---------- */
+  let loading = false, loadedAt = 0, seen = false;
+  async function refresh(age = 0) {
+    if (loading || busy || step || document.hidden || Date.now() - loadedAt < age) return;
+    loading = true;
+    const before = wishes;
+    try {
+      const now = await App.store.listWishes();
+      loadedAt = Date.now();
+      // khách vừa gửi hoặc đang ký thì bỏ lần này, kẻo đè mất
+      if (wishes === before && !step && !busy && JSON.stringify(now) !== JSON.stringify(wishes)) { wishes = now; drawBoard(); drawFlow(); drawList(); }
+    } catch { /* mạng chập chờn: giữ danh sách cũ, lần sau lấy lại */ }
+    loading = false;
+  }
+  refresh();
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) refresh(15000); }, { rootMargin: '400px 0px' }).observe(board);
+  setInterval(() => { if (seen) refresh(); }, 45000);
+  document.addEventListener('visibilitychange', () => refresh(5000));
 };
