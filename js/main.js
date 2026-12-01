@@ -14,6 +14,7 @@ App.initFlora();
 App.initThreads();
 App.initFilm();
 App.initScenes();
+App.initToss();
 App.initOpening();
 
 // Đổi tab Nhà gái / Nhà trai

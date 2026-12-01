@@ -1,4 +1,4 @@
-# Thiệp cưới Quang Minh & Hoàng Thảo
+# Thiệp cưới Quang Thắng & Ngọc Ánh
 
 HTML/CSS/JS thuần, không cần cài thư viện hay build.
 
@@ -23,11 +23,11 @@ Tham số link: `?khach=Anh+Nam` (tên khách, in cả lên nhãn phong thư), `
 | Màu, hoa, vé sự kiện, lịch, lì xì, kiểu hiện ảnh | `css/identity.css` |
 | Màn mở thiệp | `css/opening.css`, `js/opening.js`, `js/intro3d.js` |
 | Con dấu T&A | mở `tools/con-dau.html`, tải ảnh, chép đè `assets/theme/seal.webp`; đổi `monogram` trong `config.js` |
+| Nhạc nền | `assets/audio/canon.mp3` (dựng bằng `tools/nhac-canon.py`), đổi ở `music.src` trong `config.js` |
 | Hoa phác thảo | `js/flora.js` (mục `ART`) |
 | Khoảng cách, bố cục nền | `css/theme.css` |
 | Nút nhạc, xem ảnh, bao lì xì, hộp QR | `css/ui.css` |
 | Ảnh / nhạc / hoạ tiết / font | `assets/` (ghi đè cùng tên là xong) |
-| Lời chúc cũ | `data/guestbook-seed.js` |
 
 Đổi ảnh thì sửa thêm `focus` trong `config.js` (điểm lấy nét; `[0.5, 0.5]` là giữa ảnh).
 
@@ -42,9 +42,10 @@ Tham số link: `?khach=Anh+Nam` (tên khách, in cả lên nhãn phong thư), `
 | Cảnh riêng | Đôi bướm, cầu Ô Thước, đèn trời, pháo hoa; ảnh lớn mở kiểu tulip / nét chì / ô gạch / khăn voan / quạt | `scenes.js`, `sketch.js` | `scenes.css` |
 | Ảnh album | Ảnh đôi khép như cửa, ảnh lệch lật trang | `reveal.js` | `.reveal-ph` |
 | Hiện khi cuộn | IntersectionObserver 8% → `reveal-ready` → `is-visible` → `reveal-settled` | `reveal.js` | `.reveal-*` |
-| Vòng phim | Cuộn phim khép vòng 3D, khung và lỗ răng cùng quay; vuốt để xoay | `film.js` | `.film-ring` |
+| Băng phim | Ảnh lớn chuyển mờ dần, dải phim bên dưới trượt theo; chạm khung hoặc vuốt để đổi ảnh | `film.js` | `.reel` |
 | Hạt rơi | Canvas, 8 kiểu; `App.petals(n)` tung cánh hoa | `effects.js` | `#falling` |
-| Tự cuộn | 35px/s, khách chạm thì nghỉ 3s | `autoscroll.js` | – |
+| Tung hoa | Nhấn đúp vào chỗ trống, hoặc tự tung mỗi 25s (`effects.toss`) | `toss.js` | `#toss` |
+| Tự cuộn | 50px/s, khách chạm thì nghỉ 2s | `autoscroll.js` | – |
 | Nhạc | Phát ở thao tác đầu tiên, dừng khi ẩn tab | `music.js` | `.music-*` |
 | Đếm ngược | Mỗi giây | `countdown.js` | `.countdown-inner` |
 | Co chữ, lấy nét ảnh | `--fit-scale`, `object-position` | `fit.js` | – |

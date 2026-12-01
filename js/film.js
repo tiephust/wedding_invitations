@@ -1,60 +1,88 @@
-/* VÒNG PHIM: cuộn phim khép thành vòng tròn 3D, khung phim, lỗ răng và ảnh cùng quay.
-   Tự quay, cuộn trang nhanh thì quay nhanh hơn, vuốt ngang để tự xoay. */
+/* BĂNG PHIM: một ảnh lớn chuyển mờ dần, dải phim bên dưới trượt theo, khung giữa là ảnh đang xem.
+   Tự chạy khi nhìn thấy; chạm khung phim để xem ảnh đó, vuốt ngang để tua, chạm ảnh lớn để mở toàn màn hình. */
 App.initFilm = () => {
-  const box = App.$('.film-ring');
+  const box = App.$('.reel');
   if (!box) return;
-  const { film } = CONFIG.album, N = Math.max(10, film.length), S = 5; // N khung, mỗi khung S lát
-  const ring = App.$('.film-loop', box), total = N * S, parts = [];
-  ring.innerHTML = Array.from({ length: total }, (_, i) => {
-    const k = Math.floor(i / S), s = i % S;
-    return `<i class="fs${s === 0 ? ' fs-a' : ''}${s === S - 1 ? ' fs-z' : ''}"><b style="background-image:url('${App.esc(film[k % film.length])}');background-position:${(s / (S - 1)) * 100}% 50%"></b><u></u></i>`;
-  }).join('');
-  ring.style.setProperty('--slices', S);
-  const els = App.$$('.fs', ring);
-  els.forEach((el) => parts.push(App.$('u', el)));
+  const slides = App.$$('.reel-slide', box), strip = App.$('.reel-strip', box), holes = App.$$('.reel-holes', box);
+  const N = slides.length, M = Math.max(1, Math.ceil(9 / N)) * N; // ít ảnh thì lặp khung cho kín dải phim
+  App.$('.reel-track', box).innerHTML = Array.from({ length: M }, (_, i) =>
+    `<button type="button" class="reel-thumb" tabindex="-1" aria-label="Chuyển tới ảnh ${(i % N) + 1}"><i style="background-image:url('${App.esc(App.$('img', slides[i % N]).getAttribute('src'))}');background-position:${slides[i % N].dataset.at}"></i></button>`).join('');
+  const thumbs = App.$$('.reel-thumb', box);
+  const mod = (a, n) => ((a % n) + n) % n;
+  const still = App.reducedMotion();
+  const hold = Math.max(1.5, CONFIG.effects.filmSeconds) * 1000;
 
-  let R = 0;
-  const size = () => {
-    const w = box.clientWidth, sw = Math.round((w * 0.38) / S);
-    R = (sw / 2) / Math.tan(Math.PI / total);
-    box.style.setProperty('--sw', sw + 'px');
-    box.style.setProperty('--fh', Math.round(sw * S * 0.86) + 'px');
-    els.forEach((el, i) => { el.style.transform = `rotateY(${(i * 360) / total}deg) translateZ(${R.toFixed(1)}px)`; });
-  };
-  size();
-  addEventListener('resize', size);
-
-  const base = 360 / (CONFIG.effects.filmSeconds * 1.9); // độ mỗi giây
-  let a = 0, v = 0, last = 0, on = false, lastY = scrollY, drag = null;
+  let step = 88, pos = 0, target = 0, cur = -1, raf = 0, last = 0, seen = false, timer = 0, drag = null, moved = false;
   const paint = () => {
-    ring.style.transform = `translateZ(${(-R * 0.9).toFixed(1)}px) rotateX(-9deg) rotateZ(-3deg) rotateY(${a.toFixed(2)}deg)`;
-    for (let i = 0; i < total; i++) { // mặt sau mờ đi
-      const c = Math.cos(((i * 360) / total + a) * (Math.PI / 180));
-      parts[i].style.opacity = (c > 0.1 ? Math.max(0, 0.34 - c * 0.4) : 0.34 + 0.4 * (0.1 - c)).toFixed(2);
-    }
+    thumbs.forEach((el, i) => {
+      const d = mod(i - pos + M / 2, M) - M / 2, near = Math.max(0, 1 - Math.abs(d));
+      el.style.transform = `translate3d(${(d * step).toFixed(2)}px,0,0) scale(${(1 + near * 0.13).toFixed(3)})`;
+      el.style.visibility = Math.abs(d) * step > box.clientWidth / 2 + step ? 'hidden' : '';
+      el.style.setProperty('--near', near.toFixed(3));
+    });
+    holes.forEach((h) => { h.style.backgroundPositionX = (-pos * step).toFixed(2) + 'px'; });
   };
-  function frame(now) {
-    if (!on) return;
+  const show = (i) => {
+    if (i === cur) return;
+    slides.forEach((s, k) => {
+      s.classList.toggle('leaving', k === cur);
+      s.classList.toggle('active', k === i);
+      s.tabIndex = k === i ? 0 : -1;
+      s.setAttribute('aria-hidden', k !== i);
+    });
+    cur = i;
+  };
+  const tick = (now) => {
     const dt = Math.min(0.05, (now - last) / 1000 || 0.016);
     last = now;
-    const dy = scrollY - lastY;
-    lastY = scrollY;
-    if (!drag) { v += Math.max(-40, Math.min(40, dy)) * -0.28; v *= Math.exp(-dt * 2.2); a += (-base + v) * dt; }
+    pos += (target - pos) * (1 - Math.exp(-dt * 4.6));
+    const rest = Math.abs(target - pos) < 0.002;
+    if (rest) pos = target = mod(target, M);
     paint();
-    requestAnimationFrame(frame);
-  }
-  paint();
-  if (App.reducedMotion()) return;
-  new IntersectionObserver(([e]) => {
-    if (e.isIntersecting && !on) { on = true; last = performance.now(); lastY = scrollY; requestAnimationFrame(frame); } else if (!e.isIntersecting) on = false;
-  }).observe(box);
-  box.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, t: e.timeStamp }; });
+    raf = rest || drag ? 0 : requestAnimationFrame(tick);
+  };
+  const go = (t) => {
+    target = Math.round(t);
+    show(mod(target, N));
+    if (still) { pos = target; return paint(); }
+    if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
+  };
+  const play = () => {
+    clearTimeout(timer);
+    if (seen && !still && !drag) timer = setTimeout(() => { if (!App.isLocked() && !document.hidden) go(target + 1); play(); }, hold);
+  };
+  const size = () => { step = thumbs[0].offsetWidth * 1.14; box.style.setProperty('--pitch', step + 'px'); paint(); };
+  size(); show(0);
+  addEventListener('resize', size);
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) { size(); play(); } else clearTimeout(timer); }, { threshold: 0.25 }).observe(box);
+
+  box.addEventListener('pointerdown', (e) => {
+    if (e.button) return;
+    drag = { x: e.clientX, from: pos, onStrip: strip.contains(e.target) };
+    moved = false;
+    clearTimeout(timer);
+  });
   addEventListener('pointermove', (e) => {
     if (!drag) return;
-    const dx = e.clientX - drag.x, dt = Math.max(8, e.timeStamp - drag.t);
-    a += dx * 0.22;
-    v = ((dx * 0.22) / dt) * 1000;
-    drag = { x: e.clientX, t: e.timeStamp };
+    const dx = e.clientX - drag.x;
+    if (Math.abs(dx) > 7) moved = true;
+    if (moved) { pos = drag.from - dx / (drag.onStrip ? step : box.clientWidth * 0.8); paint(); }
   }, { passive: true });
-  for (const ev of ['pointerup', 'pointercancel']) addEventListener(ev, () => { drag = null; v = Math.max(-240, Math.min(240, v)); });
+  const up = (e) => {
+    if (!drag) return;
+    const d = drag, dx = e.clientX - d.x;
+    drag = null;
+    // ảnh lớn: vuốt một cái = một ảnh; dải phim: thả ở đâu dừng ở khung đó
+    if (moved && e.type === 'pointerup') go(d.onStrip ? pos : target + (Math.abs(dx) > 28 ? -Math.sign(dx) : 0)); else go(target);
+    play();
+  };
+  for (const ev of ['pointerup', 'pointercancel']) addEventListener(ev, up);
+  box.addEventListener('click', (e) => {
+    if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; return; } // vừa vuốt thì không tính là chạm
+    const i = thumbs.indexOf(e.target.closest('.reel-thumb'));
+    if (i < 0) return;
+    const p = Math.round(pos);
+    go(p + mod(i - p + Math.floor(M / 2), M) - Math.floor(M / 2));
+    play();
+  }, true);
 };

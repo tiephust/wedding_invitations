@@ -151,8 +151,8 @@
       </div>
     </section>`;
 
-  /* Danh sách phẳng cho khung xem ảnh: 2 ảnh đầu rồi tới từng chương */
-  App.photos = [...C.album.cover, ...C.album.chapters.flatMap((ch) => ch.photos.map((p) => p[1]))];
+  /* Danh sách phẳng cho khung xem ảnh: 2 ảnh đầu rồi tới từng chương, cuối cùng là băng phim */
+  App.photos = [...C.album.cover, ...C.album.chapters.flatMap((ch) => ch.photos.map((p) => p[1])), ...C.album.film.map((f) => [].concat(f)[0])];
 
   const gallery = () => {
     if (!App.photos.length) return '';
@@ -167,10 +167,17 @@
         <button type="button" class="photo photo-${size}${open ? '' : ' reveal reveal-ph'}" ${open ? `data-fx="${esc(open)}"` : 'data-reveal="ph"'} data-photo="${n++}" aria-label="Xem ảnh ${n} trong album"
           style="--gb-reveal-delay:${size === 'small' ? 120 + 160 * (i % 2) : 0}ms;--gb-reveal-duration:${Math.round(1700 / (C.effects.reveal.speed || 1))}ms;--zoom:${Number(zoom)};--focus:${fx * 100}% ${fy * 100}%">${photo(src, 'Khoảnh khắc ' + n)}${App.fx(open)}</button>`;
     };
-    const chapter = (ch) => `${ch.scene ? App.scene(ch.scene) : ''}<div class="chapter chapter-${ch.tone}"><div class="photo-grid">${ch.photos.map(cell).join('')}</div></div>`;
+    const chapter = (ch) => `${[].concat(ch.scene || []).map(App.scene).join('')}<div class="chapter chapter-${ch.tone}"><div class="photo-grid">${ch.photos.map(cell).join('')}</div>${ch.photos.map(([k]) => (/^inset/.test(k) ? App.flora('chumTulip', 'fl-' + k) : '')).join('')}</div>`;
+    const reel = () => {
+      const slide = (f) => {
+        const [src, zoom = 1] = [].concat(f), [fx, fy] = C.focus[src.split('/').pop()] || [0.5, 0.5], at = `${fx * 100}% ${fy * 100}%`;
+        return `<button type="button" class="reel-slide" data-photo="${n++}" data-at="${at}" style="--zoom:${Number(zoom)};--focus:${at}" aria-label="Xem ảnh ${n} trong album">${photo(src, 'Khoảnh khắc ' + n)}</button>`;
+      };
+      return `<div class="reel-wrap"><div class="reel"><div class="reel-view">${film.map(slide).join('')}</div>
+        <div class="reel-strip"><i class="reel-holes"></i><div class="reel-track"></div><i class="reel-holes"></i></div></div></div>`;
+    };
     return `
     <section class="card-section gallery-section card-gallery">
-      ${film.length ? reveal('soft-scale', 0, 2000, 'film-reveal', '<div class="film-ring" aria-hidden="true"><div class="film-loop"></div></div>') : ''}
       <div class="gallery-header">
         <div class="gallery-person gallery-person-left">
           ${reveal('from-left', 100, 1850, 'gallery-info', '<div class="label font1">The</div><div class="name">Album</div>')}
@@ -183,6 +190,7 @@
       </div>
       <div class="gallery-header-background">${App.flora('bui')}</div>
       ${chapters.map(chapter).join('')}
+      ${film.length ? reel() : ''}
     </section>`;
   };
 
@@ -213,12 +221,13 @@
       </div>
     </section>`;
 
-  const pack = (role, name, src, slug, i) => !src ? '' : reveal(i ? 'from-right' : 'from-left', 120 * i, 1700, 'pack-wrap', `
+  const pack = (role, name, src, slug, i, bank = []) => !src ? '' : reveal(i ? 'from-right' : 'from-left', 120 * i, 1700, 'pack-wrap', `
     <div class="pack">
       <div class="pack-card">
         <p class="pack-role">${role}</p>
         <button type="button" class="qr-zoom" data-role="${role}" data-name="${esc(name)}" data-file="ma-qr-${slug}.png"><img src="${esc(src)}" alt="Mã QR ${esc(name)}" loading="lazy"></button>
         <p class="pack-name">${esc(name)}</p>
+        ${bank.length ? `<p class="pack-bank"><span>${esc(bank[0])}</span><span>${esc(bank[1])}</span><b>${esc(bank[2])}</b></p>` : ''}
         <a class="qr-download" href="${esc(src)}" download="ma-qr-${slug}.png">${icon('download', 13)} Tải mã</a>
       </div>
       <button type="button" class="pack-btn" aria-label="Mở lì xì mừng ${role.toLowerCase()} ${esc(name)}">
@@ -229,7 +238,7 @@
     <section class="gift" id="mung-cuoi">
       <div class="gift-rays" aria-hidden="true"></div>
       ${reveal('fade-up', 0, 1600, '', `<h2 class="gift-title">${esc(C.gift.title)}</h2><p class="gift-message">${esc(C.gift.message)}</p>`)}
-      <div class="packs">${pack('Chú rể', C.groom, C.gift.groomQr, 'chu-re', 0)}${pack('Cô dâu', C.bride, C.gift.brideQr, 'co-dau', 1)}</div>
+      <div class="packs">${pack('Chú rể', C.groom, C.gift.groomQr, 'chu-re', 0, C.gift.groomBank)}${pack('Cô dâu', C.bride, C.gift.brideQr, 'co-dau', 1, C.gift.brideBank)}</div>
       ${App.flora('hang', 'fl-gift')}
     </section>`;
 

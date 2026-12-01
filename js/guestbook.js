@@ -229,5 +229,5 @@ App.initGuestbook = () => {
 
   drawBoard(); drawFlow(); drawList();
   App.store.listWishes().then((w) => { wishes = w; drawBoard(); if (!step) drawFlow(); drawList(); })
-    .catch(() => { wishes = window.GUESTBOOK_SEED || []; drawBoard(); drawList(); });
+    .catch(() => { wishes = []; drawBoard(); drawList(); });
 };

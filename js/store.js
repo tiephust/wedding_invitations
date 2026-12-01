@@ -2,7 +2,7 @@
    - Chạy qua server.js  -> gọi /api, dữ liệu nằm trong data/*.json
    - Mở thẳng index.html hoặc hosting tĩnh -> lưu tạm trong trình duyệt (localStorage) */
 (function () {
-  const KEY = 'thiep-cuoi:';
+  const KEY = 'thiep-cuoi-2:'; // đổi số là bỏ hết dữ liệu cũ còn lưu trong trình duyệt
   const read = (k, d) => { try { return JSON.parse(localStorage.getItem(KEY + k)) ?? d; } catch { return d; } };
   const write = (k, v) => { try { localStorage.setItem(KEY + k, JSON.stringify(v)); } catch { /* hết chỗ / bị chặn */ } };
 
@@ -28,7 +28,7 @@
 
     async listWishes() {
       const added = (await hasServer()) ? await call('GET', 'api/guestbook') : read('wishes', []);
-      return [...added, ...(window.GUESTBOOK_SEED || [])].sort((a, b) => new Date(b.time) - new Date(a.time));
+      return [...added].sort((a, b) => new Date(b.time) - new Date(a.time));
     },
     async addWish(wish) {
       let saved;

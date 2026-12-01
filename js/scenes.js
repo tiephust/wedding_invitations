@@ -260,6 +260,7 @@
       const kinds = ['囍', ...CONFIG.monogram].map(sprite);
       const spawn = (y, o) => ({ x: rand(0.04, 0.96), y, z: rand(0.28, 1), o: rand(0, TAU), k: Math.floor(rand(0, kinds.length)), v: rand(16, 26), ...o });
       const list = Array.from({ length: 24 }, () => spawn(rand(0, 1.1))).sort((a, b) => a.z - b.z);
+      const after = box.previousElementSibling?.matches('.scene-cau');
       const wordFont = '500 16px ' + getComputedStyle(box).fontFamily;
       return {
         add(px, py) {
@@ -269,7 +270,7 @@
         },
         draw(dt, t) {
           const [W, H] = dim(), bg = ctx.createLinearGradient(0, 0, 0, H);
-          bg.addColorStop(0, '#1c030a'); bg.addColorStop(0.6, '#42071a'); bg.addColorStop(1, '#5c0413');
+          bg.addColorStop(0, after ? '#6d0a1a' : '#1c030a'); if (after) bg.addColorStop(0.34, '#2b0510'); bg.addColorStop(0.6, '#42071a'); bg.addColorStop(1, '#5c0413');
           ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
           drawStars(ctx, stars, W, H, t);
           for (let i = list.length - 1; i >= 0; i--) {
@@ -287,6 +288,11 @@
             ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = a * 0.55; ctx.drawImage(G, -gl, -gl + h * 0.2, gl * 2, gl * 2);
             ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = a; ctx.drawImage(kinds[l.k], -w / 2, -h / 2, w, h);
             ctx.restore();
+          }
+          if (after) { // liền mạch với cảnh cầu phía trên: đèn bay tới đó thì tan vào quầng đỏ
+            const top = ctx.createLinearGradient(0, 0, 0, 110);
+            top.addColorStop(0, '#6d0a1a'); top.addColorStop(1, 'rgba(109,10,26,0)');
+            ctx.globalAlpha = 1; ctx.fillStyle = top; ctx.fillRect(0, 0, W, 110);
           }
           // chân trời hoà vào nền chương ảnh
           const fade = ctx.createLinearGradient(0, H - 130, 0, H);

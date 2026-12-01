@@ -18,6 +18,7 @@ App.initMusic = () => {
   let playing = false, userChose = false, everPlayed = false;
   const paint = () => {
     button.innerHTML = App.icon(playing ? 'soundOn' : 'soundOff', 18);
+    button.classList.toggle('on', playing);
     button.title = playing ? 'Tắt nhạc' : 'Bật nhạc';
     button.setAttribute('aria-label', button.title);
   };

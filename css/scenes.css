@@ -3,6 +3,9 @@
 .scene canvas{position:absolute;inset:0;width:100%;height:100%}
 .scene-cau{margin:34px 0}
 .scene-den{margin-top:34px;cursor:pointer}
+.scene-cau:has(+ .scene-den){margin-bottom:0}
+.scene-cau + .scene-den{margin-top:-1px}
+.scene-cau:has(+ .scene-den) .scene-cloud.bottom,.scene-cau + .scene-den .scene-cloud.top{display:none}
 .scene-den + .chapter-red.chapter{margin-top:0}
 .scene-cloud{position:absolute;left:0;width:100%;height:60px;overflow:hidden;fill:#fbf9f8;pointer-events:none}
 .scene-cloud .ln{fill:none;stroke:#d9b9bd;stroke-width:1}

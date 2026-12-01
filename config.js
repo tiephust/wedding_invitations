@@ -4,10 +4,10 @@
    ===================================================================== */
 window.CONFIG = {
   /* ---------- Cô dâu chú rể ---------- */
-  groom: 'Quang Minh',
-  bride: 'Hoàng Thảo',
+  groom: 'Quang Thắng',
+  bride: 'Ngọc Ánh',
   monogram: ['T', 'A'], // chữ lồng trên tem, nhãn, logo. Con dấu là ảnh: vẽ lại bằng tools/con-dau.html
-  pageTitle: 'THIỆP MỜI CƯỚI QUANG MINH & HOÀNG THẢO',
+  pageTitle: 'THIỆP MỜI CƯỚI QUANG THẮNG & NGỌC ÁNH',
 
   /* ---------- Màn đầu ---------- */
   hero: {
@@ -18,7 +18,7 @@ window.CONFIG = {
 
   /* ---------- Đếm ngược: YYYY-MM-DD, HH:mm (giờ Việt Nam) ---------- */
   countdown: {
-    date: '2026-11-29',
+    date: '2026-12-27',
     time: '08:00',
     heading: 'We will become\nHusband and wife in',
     envelopeImages: ['assets/images/envelope-1.jpg', 'assets/images/envelope-2.jpg'],
@@ -28,14 +28,14 @@ window.CONFIG = {
   /* ---------- Hai gia đình ---------- */
   family: {
     groom: {
-      label: 'Nhà trai', father: 'Nguyễn Quang Trích', mother: 'Nguyễn Thị Hằng',
-      address: 'Số nhà 70, Khu Phố Giang Liễu, Phường Phương Liễu, Thành Phố Bắc Ninh',
-      map: '', // link Google Maps; để '' thì tự tìm theo địa chỉ trên
+      label: 'Nhà trai', father: 'Nguyễn Quang Tùng', mother: 'Nguyễn Thị Thủy',
+      address: 'Lựa - Quế Võ - Bắc Ninh',
+      map: 'https://maps.app.goo.gl/h7o54K1ETWHiqdzq6?g_st=iz', // link Google Maps; để '' thì tự tìm theo địa chỉ trên
     },
     bride: {
-      label: 'Nhà gái', father: 'Hoàng Văn Đức', mother: 'Hoàng Thị Minh Thuận',
-      address: 'Số nhà 70 Nguyễn Thuyên, Phường Nam Sơn, Thành phố Bắc Ninh',
-      map: "https://www.google.com/maps/place/21%C2%B008'09.2%22N+106%C2%B007'44.7%22E/@21.1358901,106.129072,960m/data=!3m2!1e3!4b1!4m4!3m3!8m2!3d21.1358901!4d106.129072",
+      label: 'Nhà gái', father: 'Nguyễn Văn Quang', mother: 'Nguyễn Thị Lan',
+      address: 'Mai Thôn - Chi Lăng - Bắc Ninh',
+      map: 'https://maps.app.goo.gl/WEYtUJwkaTw874HA8?g_st=iz',
     },
   },
 
@@ -50,20 +50,20 @@ window.CONFIG = {
     firstSide: 'bride',
     events: {
       bride: [
-        { name: 'Tiệc Nhà Gái', date: '2026-11-28', time: '17:00', featured: false,
-          location: 'Số 70 Nguyễn Thuyên, Phường Nam Sơn, Thành phố Bắc Ninh',
-          map: "https://www.google.com/maps/place/21%C2%B008'09.2%22N+106%C2%B007'44.7%22E/@21.1358901,106.129072,960m/data=!3m2!1e3!4b1!4m4!3m3!8m2!3d21.1358901!4d106.129072" },
-        { name: 'Lễ Vu Quy', date: '2026-11-29', time: '08:00', featured: true,
-          location: 'Số 70 Nguyễn Thuyên, Phường Nam Sơn, Thành phố Bắc Ninh',
-          map: "https://www.google.com/maps/place/21%C2%B008'09.2%22N+106%C2%B007'44.7%22E/@21.1358901,106.129072,960m/data=!3m2!1e3!4b1!4m4!3m3!8m2!3d21.1358901!4d106.129072" },
+        { name: 'Tiệc Nhà Gái', date: '2026-12-26', time: '17:00', featured: false,
+          location: 'Mai Thôn - Chi Lăng - Bắc Ninh',
+          map: 'https://maps.app.goo.gl/WEYtUJwkaTw874HA8?g_st=iz' },
+        { name: 'Lễ Vu Quy', date: '2026-12-27', time: '08:00', featured: true,
+          location: 'Mai Thôn - Chi Lăng - Bắc Ninh',
+          map: 'https://maps.app.goo.gl/WEYtUJwkaTw874HA8?g_st=iz' },
       ],
       groom: [
-        { name: 'Tiệc Nhà Trai', date: '2026-11-28', time: '17:00', featured: false,
-          location: 'Nhà văn hóa khu phố giang liễu, Phường Phương Liễu, Thành Phố Bắc Ninh',
-          map: 'https://www.google.com/maps/search/21.161272,+106.127081' },
-        { name: 'Lễ Thành Hôn', date: '2026-11-29', time: '08:00', featured: true,
-          location: 'Nhà Văn hóa khu phố giang liễu, phường phương liễu, thành phố bắc ninh',
-          map: 'https://www.google.com/maps/search/21.161272,+106.127081' },
+        { name: 'Tiệc Nhà Trai', date: '2026-12-26', time: '17:00', featured: false,
+          location: 'Lựa - Quế Võ - Bắc Ninh',
+          map: 'https://maps.app.goo.gl/h7o54K1ETWHiqdzq6?g_st=iz' },
+        { name: 'Lễ Thành Hôn', date: '2026-12-27', time: '08:00', featured: true,
+          location: 'Lựa - Quế Võ - Bắc Ninh',
+          map: 'https://maps.app.goo.gl/h7o54K1ETWHiqdzq6?g_st=iz' },
       ],
     },
   },
@@ -76,41 +76,35 @@ window.CONFIG = {
   },
 
   /* ---------- Album ----------
+     Mỗi ảnh chỉ xuất hiện MỘT lần trong thiệp (riêng sổ lưu bút dùng lại ảnh bìa).
      cover    = 2 ảnh nghiêng đầu album
-     film     = ảnh trên cuộn phim (ảnh ngang, cận mặt)
-     chapters = các chương ảnh. Mỗi ảnh: [khổ, file, phóng, kiểu mở]
+     chapters = các ảnh chọn lọc bày bên ngoài. Mỗi ảnh: [khổ, file, phóng, kiểu mở]
        full  = cả hàng              half = nửa hàng (đi theo cặp)
-       arch  = khung vòm cả hàng    big  = ảnh lớn bên trái + 2 small bên phải
-       bigR  = ảnh lớn bên phải + 2 small bên trái (ghi bigR trước, rồi 2 small)
+       arch  = khung vòm cả hàng    wide = ảnh vuông tràn viền
+       inset / insetR = ảnh nhỏ viền trắng đè lên góc trái / phải của ảnh đứng trước
+       big   = ảnh lớn bên trái + 2 small bên phải (bigR: ngược lại, ghi bigR trước)
        phóng = cắt cận quanh điểm lấy nét (1.5 = phóng 150%); bấm xem lớn vẫn là ảnh đầy đủ
        kiểu mở = 'hoa' tulip nở · 'phac' bút chì vẽ rồi lên màu (chạy tools/ve-chi.py cho ảnh đó) · 'lat' ô gạch lật · 'voan' vén khăn voan · 'quat' quạt gấp lại lộ ảnh (nên dùng cho full, arch; mỗi kiểu một lần)
-     scene: cảnh chạy trước chương: 'cau' cầu Ô Thước · 'den' thả đèn trời (bỏ scene = không có)
-     tone: 'light' nền giấy · 'red' nền đỏ rượu */
+     scene: cảnh chạy trước chương: 'cau' cầu Ô Thước · 'den' thả đèn trời (bỏ scene = không có; ghi ['cau', 'den'] = hai cảnh nối liền)
+     tone: 'light' nền giấy · 'red' nền đỏ rượu
+     film     = các ảnh còn lại, chạy trong băng phim cuối album: file, hoặc [file, phóng] */
   album: {
     cover: ['assets/images/vuon-12.jpg', 'assets/images/studio-13.jpg'],
-    film: [1, 2, 3, 4, 5, 6].map((n) => `assets/images/film-${n}.jpg`),
     chapters: [
       { tone: 'light', photos: [
-        ['full', 'assets/images/vuon-01.jpg', 1, 'hoa'],
-        ['half', 'assets/images/vuon-02.jpg', 1.2], ['half', 'assets/images/vuon-03.jpg', 1.1],
-        ['big', 'assets/images/vuon-04.jpg'], ['small', 'assets/images/vuon-05.jpg', 1.35], ['small', 'assets/images/vuon-06.jpg', 1.3],
         ['arch', 'assets/images/vuon-07.jpg', 1, 'phac'],
-        ['half', 'assets/images/vuon-09.jpg'], ['half', 'assets/images/vuon-08.jpg'],
-        ['half', 'assets/images/vuon-10.jpg', 1.35], ['half', 'assets/images/vuon-11.jpg', 1.15],
+        ['wide', 'assets/images/vuon-03.jpg'], ['insetR', 'assets/images/vuon-02.jpg', 1.45],
       ] },
       { tone: 'light', scene: 'cau', photos: [
-        ['full', 'assets/images/studio-01.jpg', 1, 'lat'],
-        ['half', 'assets/images/studio-02.jpg', 1.5], ['half', 'assets/images/studio-03.jpg', 1.35],
-        ['big', 'assets/images/studio-04.jpg'], ['small', 'assets/images/studio-05.jpg', 1.6], ['small', 'assets/images/studio-06.jpg', 1.5],
-        ['arch', 'assets/images/studio-12.jpg', 1, 'voan'],
-        ['half', 'assets/images/studio-07.jpg', 1.35], ['half', 'assets/images/studio-08.jpg', 1.35],
-        ['bigR', 'assets/images/studio-09.jpg', 1.08], ['small', 'assets/images/studio-10.jpg', 1.5], ['small', 'assets/images/studio-11.jpg', 1.4],
+        ['full', 'assets/images/studio-01.jpg', 1, 'lat'], ['inset', 'assets/images/studio-08.jpg', 1.5],
       ] },
       { tone: 'red', scene: 'den', photos: [
         ['arch', 'assets/images/do-01.jpg', 1, 'quat'],
-        ['half', 'assets/images/do-02.jpg', 1.25], ['half', 'assets/images/do-03.jpg', 1.25],
-        ['half', 'assets/images/do-04.jpg'], ['half', 'assets/images/do-05.jpg'],
       ] },
+    ],
+    film: [
+      'assets/images/do-02.jpg', 'assets/images/studio-04.jpg', 'assets/images/vuon-01.jpg', 'assets/images/studio-03.jpg', 'assets/images/vuon-09.jpg',
+      'assets/images/studio-02.jpg', 'assets/images/vuon-08.jpg', 'assets/images/studio-07.jpg', 'assets/images/studio-06.jpg',
     ],
   },
 
@@ -130,6 +124,9 @@ window.CONFIG = {
     message: 'Sự có mặt có các bạn là niềm hạnh phúc và chúc phúc cho chúng hai vợ chồng mình.',
     groomQr: 'assets/images/qr-groom.png', // để '' nếu muốn ẩn
     brideQr: 'assets/images/qr-bride.png',
+    // [chủ tài khoản, ngân hàng, số tài khoản] hiện dưới mã QR; để [] nếu muốn ẩn
+    groomBank: ['NGUYEN QUANG THANG', 'Agribank', '2603218002508'],
+    brideBank: ['NGUYEN THI NGOC ANH', 'ACB', '3930297'],
   },
   footer: {
     image: 'assets/images/footer.jpg',
@@ -138,7 +135,8 @@ window.CONFIG = {
   },
 
   /* ---------- Nhạc ---------- */
-  music: { enabled: true, src: 'assets/audio/music.mp3', volume: 0.3, autoPlay: true, startAt: 0 },
+  // nhạc cũ vẫn còn: đổi src thành 'assets/audio/music.mp3'
+  music: { enabled: true, src: 'assets/audio/canon.mp3', volume: 0.3, autoPlay: true, startAt: 0 },
 
   /* ---------- HIỆU ỨNG & CHUYỂN CẢNH ---------- */
   effects: {
@@ -163,8 +161,11 @@ window.CONFIG = {
       phaoHoa: true, // pháo hoa trang kết
     },
 
-    // Vòng phim: nhỏ = quay nhanh
-    filmSeconds: 19,
+    // Tung hoa: nhấn đúp vào màn hình, và cứ everySeconds giây tự tung một đợt (0 = không tự tung)
+    toss: { enabled: true, doubleTap: true, everySeconds: 25 },
+
+    // Băng phim: số giây dừng ở mỗi ảnh
+    filmSeconds: 3,
 
     // Hạt rơi: 'tulips' | 'hearts' | 'petals' | 'rings' | 'butterflies' | 'snow' | 'stars' | 'leaves' | 'none'
     // colors / count: null = dùng mặc định của từng kiểu trong js/effects.js
@@ -172,7 +173,7 @@ window.CONFIG = {
 
     // Tự cuộn, px mỗi giây (chậm 20 · vừa 35 · nhanh 60).
     // Khách chạm/cuộn thì dừng, sau resumeAfter ms lại chạy tiếp.
-    autoScroll: { enabled: true, pxPerSecond: 35, startAfter: 1500, resumeAfter: 3000 },
+    autoScroll: { enabled: true, pxPerSecond: 50, startAfter: 1200, resumeAfter: 2000 },
   },
 
   /* ---------- Điểm lấy nét [ngang, dọc] từ 0 đến 1, để ảnh không bị cắt mất mặt ---------- */
