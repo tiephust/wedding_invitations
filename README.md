@@ -65,3 +65,4 @@ Ví dụ trong `render.js`: `reveal('fade-up', 190, 1700, '', '...')` = trễ 19
 - Hosting tĩnh (GitHub Pages, Netlify...) không chạy `server.js`: lời chúc/RSVP của khách chỉ nằm trên máy họ, bạn sẽ không nhận được.
 - `server.js` không có đăng nhập hay chống spam; muốn mở ra internet cần thêm lớp bảo vệ.
 - "Tải ảnh sổ lưu bút" chỉ chạy khi mở qua `chay.bat`.
+- Trình duyệt luôn lấy bản mới: mỗi lần commit, `tools/git-hooks/pre-commit` tự gắn mã phiên bản vào `index.html` và `version.txt`; trang thấy mã khác thì tự tải lại. Máy mới cần bật một lần: `git config core.hooksPath tools/git-hooks`.

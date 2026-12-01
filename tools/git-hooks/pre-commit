@@ -1,0 +1,17 @@
+#!/bin/sh
+# Mỗi lần commit: gắn mã phiên bản vào link css/js trong index.html và ghi version.txt,
+# để trình duyệt luôn tải đúng bản mới (file không đổi thì giữ mã cũ, khỏi tải lại).
+# Bật trên máy mới: git config core.hooksPath tools/git-hooks
+cd "$(git rev-parse --show-toplevel)" || exit 1
+T="$(git rev-parse --git-dir)/index.stamp"
+sed 's/?v=[0-9a-f]*"/"/; s/ data-v="[^"]*"//' index.html > "$T"
+V=$( { git ls-files -s -- config.js css js data assets; git hash-object "$T"; } | git hash-object --stdin | cut -c1-10)
+sed -i "s/<html lang=\"vi\"/& data-v=\"$V\"/" "$T"
+for f in $(grep -oE '(href|src)="[^":]+\.(css|js)"' "$T" | sed 's/.*="//; s/"$//'); do
+  h=$(git ls-files -s -- "$f" | cut -d' ' -f2 | cut -c1-8)
+  [ -n "$h" ] && sed -i "s#\"$f\"#\"$f?v=$h\"#" "$T"
+done
+cmp -s "$T" index.html || cat "$T" > index.html
+rm -f "$T"
+printf '%s' "$V" > version.txt
+git add index.html version.txt

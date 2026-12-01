@@ -18,8 +18,8 @@ window.CONFIG = {
 
   /* ---------- Đếm ngược: YYYY-MM-DD, HH:mm (giờ Việt Nam) ---------- */
   countdown: {
-    date: '2026-12-27',
-    time: '13:00',
+    date: '2026-12-26',
+    time: '16:00',
     heading: 'We will become\nHusband and wife in',
     envelopeImages: ['assets/images/envelope-1.jpg', 'assets/images/envelope-2.jpg'],
   },
@@ -72,7 +72,7 @@ window.CONFIG = {
   couple: {
     title: 'The story of love',
     groomImage: 'assets/images/groom.jpg',
-    brideImage: 'assets/images/bride.jpg',
+    brideImage: 'assets/images/bride-2.jpg',
   },
 
   /* ---------- Album ----------
