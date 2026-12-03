@@ -2313,3 +2313,22 @@
     Noto Sans JP,
     sans-serif;
 }
+
+/* Nút tới ô xác nhận + thẻ đi xe chung (js/rsvp.js) */
+.go-rsvp-wrap{text-align:center;margin-top:22px}
+.go-rsvp{display:inline-flex;align-items:center;gap:7px;padding:12px 22px;border:0;border-radius:99px;background:var(--color-primary);color:#fff;font-size:var(--gb-text-small);letter-spacing:.03em;box-shadow:0 8px 18px -8px #8c1226b0;animation:go-rsvp 2.4s ease-in-out infinite}
+@keyframes go-rsvp{50%{transform:translateY(-2px);box-shadow:0 12px 22px -8px #8c1226d0}}
+.bus-card{margin:14px 0;padding:12px 12px 14px;border:1.5px dashed #8c12267a;background:#fff8f7;color:#6d3540;text-align:center;transition:background .3s,border-color .3s}
+.bus-card.on{border-style:solid;border-color:var(--color-primary);background:#fdeeee}
+.bus-art{display:block;width:118px;margin:0 auto 4px;overflow:visible}
+.bus-card.on .bus-art{animation:bus-go 1.4s ease-in-out infinite}
+@keyframes bus-go{50%{transform:translateX(5px)}}
+.bus-q{font-weight:600;color:var(--color-primary);font-size:1rem}
+.bus-note{margin-top:3px;font-size:13px;line-height:1.45;white-space:pre-line}
+.bus-pick{display:grid;grid-template-columns:1.25fr 1fr;gap:8px;margin-top:11px}
+.bus-pick button{min-height:44px;padding:6px;border:1px solid #8c122661;background:#fff;color:#6d3540;font-size:var(--gb-text-small);display:flex;align-items:center;justify-content:center;gap:5px}
+.bus-pick button.active{background:var(--color-primary);border-color:var(--color-primary);color:#fff}
+.bus-seats{margin-top:10px;font-size:var(--gb-text-small)}
+.bus-seats b{color:var(--color-primary);font-size:1.15em}
+.bus-done{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:12px!important}
+.bus-done .bus-art{width:64px;margin:0}

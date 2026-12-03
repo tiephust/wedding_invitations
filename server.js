@@ -47,7 +47,7 @@ async function api(req, res, url) {
   }
   if (url === '/api/rsvp' && req.method === 'POST') {
     const b = await body(req);
-    const r = { guestId: text(b.guestId, 64), name: text(b.name, 100), side: side(b.side), attending: !!b.attending, count: Math.round(num(b.count, 0, 99, 0)), time: new Date().toISOString() };
+    const r = { guestId: text(b.guestId, 64), name: text(b.name, 100), side: side(b.side), attending: !!b.attending, count: Math.round(num(b.count, 0, 99, 0)), bus: !!b.bus && !!b.attending, seats: b.bus && b.attending ? Math.round(num(b.seats, 0, 99, 0)) : 0, time: new Date().toISOString() };
     if (!r.name || !r.guestId) return json(res, 400, { error: 'Thiếu tên' });
     save('rsvp.json', [r, ...load('rsvp.json').filter((x) => x.guestId !== r.guestId)]); // gửi lại = sửa
     return json(res, 200, { ok: true });

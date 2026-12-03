@@ -130,6 +130,7 @@
         ${reveal('soft-scale', 0, 1650, 'side-switch-wrap', `<div class="side-switch" data-on="${order.indexOf(first)}">${order.map((s) =>
           `<button type="button" data-side="${s}" class="${s === first ? 'active' : ''}">${esc(C.family[s].label)}</button>`).join('')}</div>`)}
         <div id="events">${App.renderEvents(first)}</div>
+        ${C.rsvp.enabled ? reveal('fade-up', 0, 1500, 'go-rsvp-wrap', `<button type="button" class="go-rsvp" id="go-rsvp">${App.icon('check', 15)} Xác nhận tham dự${C.bus?.groom?.enabled || C.bus?.bride?.enabled ? ' &amp; đi xe' : ''}</button>`) : ''}
       </div>
     </section>`;
   };

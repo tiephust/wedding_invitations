@@ -5,9 +5,11 @@
         Thực thi với tư cách: Tôi      Người có quyền truy cập: Bất kỳ ai
    4. Chép link kết thúc bằng /exec, dán vào config.js → backend.googleSheet
    Xoá một lời chúc: xoá dòng đó trong trang tính "LoiChuc".
+   Xác nhận tham dự + đi xe: trang "Nhà trai" và "Nhà gái", cộng tổng ở trang "Tổng hợp".
    Sửa file này sau khi đã triển khai: Quản lý việc triển khai → Sửa → Phiên bản mới. */
 var WISH = ['id', 'thời gian', 'tên', 'khách bên', 'lời chúc', 'x', 'y', 'scale', 'mã sửa', 'chữ ký 1', 'chữ ký 2', 'chữ ký 3'];
-var RSVP = ['mã khách', 'thời gian', 'tên', 'khách bên', 'tham dự', 'số người'];
+var RSVP = ['mã khách', 'thời gian', 'tên', 'tham dự', 'số người', 'đi xe', 'số chỗ xe'];
+var SIDES = { groom: 'Nhà trai', bride: 'Nhà gái' }; // mỗi bên một trang tính xác nhận riêng
 var CHUNK = 45000; // một ô chứa tối đa 50.000 ký tự
 
 function sheet_(name, head) {
@@ -81,13 +83,34 @@ function moveWish_(b) {
 }
 
 function rsvp_(b) {
-  var id = text_(b.guestId, 64), name = text_(b.name, 100);
+  var id = text_(b.guestId, 64), name = text_(b.name, 100), side = side_(b.side);
   if (!id || !name) return { ok: false, error: 'missing' };
-  var row = [cell_(id), new Date(), cell_(name), ben_(side_(b.side)), b.attending ? 'Có' : 'Không', b.attending ? Math.round(num_(b.count, 1, 99, 1)) : 0];
-  var s = sheet_('ThamDu', RSVP), all = rows_(s);
-  for (var i = 0; i < all.length; i++) {
-    if (String(all[i][0]) === id) { s.getRange(i + 2, 1, 1, row.length).setValues([row]); return { ok: true }; } // gửi lại = sửa
+  var count = b.attending ? Math.round(num_(b.count, 1, 99, 1)) : 0, bus = !!(b.attending && b.bus);
+  var row = [cell_(id), new Date(), cell_(name), b.attending ? 'Có' : 'Không', count, bus ? 'Có' : '', bus ? count : 0];
+  var done = false;
+  for (var k in SIDES) {
+    var s = sheet_(SIDES[k], RSVP), all = rows_(s);
+    for (var i = all.length - 1; i >= 0; i--) {
+      if (String(all[i][0]) !== id) continue;
+      if (k === side && !done) { s.getRange(i + 2, 1, 1, row.length).setValues([row]); done = true; } // gửi lại = sửa
+      else s.deleteRow(i + 2); // đổi bên: xoá ở bên cũ
+    }
   }
-  s.appendRow(row);
+  if (!done) sheet_(SIDES[side], RSVP).appendRow(row);
+  summary_();
   return { ok: true };
+}
+
+// Trang "Tổng hợp": tự cộng bằng công thức, sửa tay trong trang từng bên vẫn đúng
+function summary_() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  if (ss.getSheetByName('Tổng hợp')) return;
+  var s = ss.insertSheet('Tổng hợp', 0), v = [['', 'Số hồi âm', 'Người đến', 'Chỗ trên xe']];
+  for (var k in SIDES) {
+    var n = "'" + SIDES[k] + "'!";
+    v.push([SIDES[k], '=COUNTA(' + n + 'A2:A)', '=SUMIF(' + n + 'D2:D,"Có",' + n + 'E2:E)', '=SUM(' + n + 'G2:G)']);
+  }
+  v.push(['Cộng', '=B2+B3', '=C2+C3', '=D2+D3']);
+  s.getRange(1, 1, v.length, 4).setValues(v);
+  s.setFrozenRows(1);
 }
