@@ -38,6 +38,7 @@ Tham số link: `?khach=Anh+Nam` (tên khách, in cả lên cửa), `?mo=chim|ca
 |---|---|---|---|
 | Cảnh 3D | Hạt sáng dựng đôi chim → tan thành vệt sáng dọc | `intro3d.js` + `vendor/three.min.js` | `.op-gl` |
 | Cửa kéo | Hai cánh khép lại, đóng dấu; chạm hoặc vuốt thì kéo sang hai bên lộ trang thật | `opening.js` | `opening.css` |
+| Xe hoa 3D | Ô xác nhận đi xe: khách 3D đi bộ lên xe, xe lao ra khỏi màn hình rồi vòng về; cờ vải ghi giờ + điểm đón (chạm cờ mở bản đồ). Không có WebGL thì dùng hình 2D | `bus3d.js` (2D: `bus.js`) | `theme.css` |
 | Sợi tơ hồng | Nối hai nhà, vẽ theo cuộn trang (chỉ một chỗ): `App.thread('heart')` | `thread.js` | `.thread` |
 | Hoa tự phác | Vẽ từng nét khi vào khung nhìn | `flora.js` | `.flora` |
 | Cảnh riêng | Đôi bướm, cầu Ô Thước, đèn trời, pháo hoa; ảnh lớn mở kiểu tulip / nét chì / ô gạch / khăn voan / quạt | `scenes.js`, `sketch.js` | `scenes.css` |

@@ -15,13 +15,33 @@ App.initRsvp = () => {
   const busOf = (side) => (C.bus?.[side]?.enabled ? C.bus[side] : null);
   const label = (side) => C.family[side].label;
 
-  let stop = () => {};
+  let stop = () => {}, b3 = undefined;
+  const three = () => (b3 === undefined ? (b3 = (() => { try { return App.bus3d?.() || null; } catch { return null; } })()) : b3);
+  // gắn xe 3D vào chỗ trống sau mỗi lần vẽ lại
+  function mount(info) {
+    const slot = App.$('.bus3d-slot', host);
+    if (!slot || !b3) { b3?.el.remove(); return; }
+    b3.setInfo(info);
+    b3.mount(slot, slot.classList.contains('ride') ? 'ride' : 'form');
+    slot.addEventListener('click', (e) => {
+      if (b3.hitFlag(e) && b3.mapUrl) return window.open(b3.mapUrl, '_blank', 'noopener');
+      if (slot.classList.contains('ride')) ride();
+    });
+  }
+  function ride() {
+    const out = App.$('.ride-count', host);
+    b3.ride(Number(s.count), (k, go) => {
+      if (!out) return;
+      out.classList.toggle('go', go);
+      out.innerHTML = go ? `Xe hoa xuất phát! <b>${Number(s.count)}</b> người cùng đi đám cưới` : `<b>${k}</b> / ${Number(s.count)} người đã lên xe`;
+    });
+  }
 
   function busCard() {
     const b = busOf(s.side);
     if (!s.attending || !b) return '';
     return `<div class="bus-card${s.bus ? ' on' : ''}">
-      <div class="bus-pre">${App.busFlag(b)}${App.busSvg(3)}</div>
+      ${three() ? '<div class="bus3d-slot" title="Chạm lá cờ để xem bản đồ"></div>' : `<div class="bus-pre">${App.busFlag(b)}${App.busSvg(3)}</div>`}
       <div class="bus-q">Đi xe chung cùng ${App.esc(label(s.side))}?</div>
       ${b.note ? `<div class="bus-note">${App.esc(b.note)}</div>` : ''}
       ${App.busWay(b)}
@@ -38,7 +58,7 @@ App.initRsvp = () => {
     if (sent) {
       const bus = s.attending && s.bus && busOf(s.side);
       host.innerHTML = s.attending ? `
-        ${bus ? '<div class="bus-ride" title="Chạm để xem lại"></div>' : `<div class="rsvp-result-icon">${App.icon('check', 24)}</div>`}
+        ${bus ? (three() ? '<div class="bus3d-slot ride" title="Chạm để xem lại"><div class="ride-count" aria-live="polite"></div></div>' : '<div class="bus-ride" title="Chạm để xem lại"></div>') : `<div class="rsvp-result-icon">${App.icon('check', 24)}</div>`}
         <h3>Hẹn gặp bạn trong ngày vui!</h3>
         <p>Đã xác nhận ${Number(s.count)} người tham dự${bus ? `, đi xe chung cùng ${App.esc(label(s.side))}` : ''}.</p>
         ${bus?.note ? `<p class="bus-note">${App.esc(bus.note)}</p>` : ''}
@@ -48,6 +68,8 @@ App.initRsvp = () => {
         <h3>Cô dâu buồn mất rồi…</h3>
         <p>Thật tiếc vì không gặp được bạn trong ngày vui.<br>Bạn vẫn có thể gửi lời chúc trong sổ lưu bút nhé!</p>
         <button type="button" class="rsvp-edit" data-a="edit">Đổi ý? Sửa lại hồi âm</button>`;
+      mount(bus);
+      if (bus && b3) ride();
       const stage = App.$('.bus-ride', host);
       if (stage) {
         const go = () => { stop(); stop = App.busRide(stage, Number(s.count), bus); };
@@ -71,6 +93,7 @@ App.initRsvp = () => {
       ${busCard()}
       <button type="button" data-a="send" class="form-button rsvp-submit" ${busy ? 'disabled' : ''}>${busy ? 'Đang gửi' : 'Gửi xác nhận'}</button>`;
     App.$('input', host).addEventListener('input', (e) => { s.name = e.target.value; });
+    mount(busOf(s.side));
   }
   async function send() {
     if (!s.name.trim()) { App.$('input', host)?.focus(); return say('Vui lòng nhập họ tên của bạn.'); }
@@ -91,7 +114,7 @@ App.initRsvp = () => {
     if (a === 'yes') { s.attending = true; s.count = s.count || 1; }
     if (a === 'no') s.attending = false;
     if (a === 'groom' || a === 'bride') s.side = a;
-    if (a === 'bus') s.bus = true;
+    if (a === 'bus') { s.bus = true; draw(); return b3?.idle(true); }
     if (a === 'self') s.bus = false;
     if (a === 'dec') s.count = Math.max(1, s.count - 1);
     if (a === 'inc') s.count = Math.min(99, s.count + 1);
