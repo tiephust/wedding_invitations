@@ -15,22 +15,13 @@ App.initRsvp = () => {
   const busOf = (side) => (C.bus?.[side]?.enabled ? C.bus[side] : null);
   const label = (side) => C.family[side].label;
 
-  // chiếc xe nhỏ màu đỏ rượu
-  const busArt = `<svg class="bus-art" viewBox="0 0 120 64" aria-hidden="true">
-    <path d="M6 50h108" stroke="#d9b5b8" stroke-width="2" stroke-dasharray="6 6"/>
-    <rect x="10" y="10" width="96" height="36" rx="8" fill="#8c1226"/>
-    <path d="M10 22h96" stroke="#6d0a1a" stroke-width="1.5"/>
-    <g fill="#fbeae6">${[18, 36, 54, 72].map((x) => `<rect x="${x}" y="15" width="14" height="12" rx="2.5"/>`).join('')}<rect x="90" y="15" width="11" height="22" rx="2.5"/></g>
-    <path d="M58 33c-2-3-7-1-5 3l5 4 5-4c2-4-3-6-5-3z" fill="#fbeae6"/>
-    <circle cx="30" cy="47" r="7" fill="#43060f"/><circle cx="30" cy="47" r="2.6" fill="#f3d9d6"/>
-    <circle cx="86" cy="47" r="7" fill="#43060f"/><circle cx="86" cy="47" r="2.6" fill="#f3d9d6"/>
-    <rect x="103" y="38" width="5" height="4" rx="1" fill="#ffd27a"/></svg>`;
+  let stop = () => {};
 
   function busCard() {
     const b = busOf(s.side);
     if (!s.attending || !b) return '';
     return `<div class="bus-card${s.bus ? ' on' : ''}">
-      ${busArt}
+      <div class="bus-pre">${App.busFlag(b)}${App.busSvg(3)}</div>
       <div class="bus-q">Đi xe chung cùng ${App.esc(label(s.side))}?</div>
       ${b.note ? `<div class="bus-note">${App.esc(b.note)}</div>` : ''}
       <div class="bus-pick">
@@ -42,15 +33,25 @@ App.initRsvp = () => {
 
   function draw() {
     host.parentElement.classList.toggle('rsvp-complete', sent);
+    stop();
     if (sent) {
       const bus = s.attending && s.bus && busOf(s.side);
-      host.innerHTML = `
-        <div class="rsvp-result-icon">${App.icon(s.attending ? 'check' : 'x', 24)}</div>
-        <h3>${s.attending ? 'Hẹn gặp bạn trong ngày vui!' : 'Cảm ơn bạn đã hồi âm'}</h3>
-        <p>${s.attending ? `Đã xác nhận ${Number(s.count)} người tham dự.` : 'Thật tiếc vì không thể gặp bạn trong dịp này.'}</p>
-        ${bus ? `<p class="bus-done">${busArt}<span>Đi xe chung cùng ${App.esc(label(s.side))}: <b>${Number(s.count)} chỗ</b></span></p>
-          ${bus.note ? `<p class="bus-note">${App.esc(bus.note)}</p>` : ''}` : ''}
-        <button type="button" class="rsvp-edit" data-a="edit">Sửa lại hồi âm</button>`;
+      host.innerHTML = s.attending ? `
+        ${bus ? '<div class="bus-ride" title="Chạm để xem lại"></div>' : `<div class="rsvp-result-icon">${App.icon('check', 24)}</div>`}
+        <h3>Hẹn gặp bạn trong ngày vui!</h3>
+        <p>Đã xác nhận ${Number(s.count)} người tham dự${bus ? `, đi xe chung cùng ${App.esc(label(s.side))}` : ''}.</p>
+        ${bus?.note ? `<p class="bus-note">${App.esc(bus.note)}</p>` : ''}
+        <button type="button" class="rsvp-edit" data-a="edit">Sửa lại hồi âm</button>` : `
+        ${App.sadBride()}
+        <h3>Cô dâu buồn mất rồi…</h3>
+        <p>Thật tiếc vì không gặp được bạn trong ngày vui.<br>Bạn vẫn có thể gửi lời chúc trong sổ lưu bút nhé!</p>
+        <button type="button" class="rsvp-edit" data-a="edit">Đổi ý? Sửa lại hồi âm</button>`;
+      const stage = App.$('.bus-ride', host);
+      if (stage) {
+        const go = () => { stop(); stop = App.busRide(stage, Number(s.count), bus); };
+        go();
+        stage.addEventListener('click', go);
+      }
       return;
     }
     const on = (c) => (c ? 'active' : '');

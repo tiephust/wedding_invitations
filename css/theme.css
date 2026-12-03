@@ -2320,9 +2320,6 @@
 @keyframes go-rsvp{50%{transform:translateY(-2px);box-shadow:0 12px 22px -8px #8c1226d0}}
 .bus-card{margin:14px 0;padding:12px 12px 14px;border:1.5px dashed #8c12267a;background:#fff8f7;color:#6d3540;text-align:center;transition:background .3s,border-color .3s}
 .bus-card.on{border-style:solid;border-color:var(--color-primary);background:#fdeeee}
-.bus-art{display:block;width:118px;margin:0 auto 4px;overflow:visible}
-.bus-card.on .bus-art{animation:bus-go 1.4s ease-in-out infinite}
-@keyframes bus-go{50%{transform:translateX(5px)}}
 .bus-q{font-weight:600;color:var(--color-primary);font-size:1rem}
 .bus-note{margin-top:3px;font-size:13px;line-height:1.45;white-space:pre-line}
 .bus-pick{display:grid;grid-template-columns:1.25fr 1fr;gap:8px;margin-top:11px}
@@ -2330,5 +2327,46 @@
 .bus-pick button.active{background:var(--color-primary);border-color:var(--color-primary);color:#fff}
 .bus-seats{margin-top:10px;font-size:var(--gb-text-small)}
 .bus-seats b{color:var(--color-primary);font-size:1.15em}
-.bus-done{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:12px!important}
-.bus-done .bus-art{width:64px;margin:0}
+.bus-pre{display:flex;align-items:center;justify-content:center;margin:0 auto 4px;max-width:300px}
+.bus-pre .bus-svg{width:58%;flex:none}
+.bus-card.on .bus-pre .bus-svg{animation:bus-go 1.4s ease-in-out infinite}
+@keyframes bus-go{50%{transform:translateX(4px)}}
+.bus-svg{display:block;overflow:visible}
+.bus-name{font:400 13px var(--font-script);fill:#fbeae6}
+.seat .rider{opacity:0}
+.seat.on .rider{opacity:1}
+.seat.pop .rider{animation:rider-pop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes rider-pop{from{transform:translateY(14px)}}
+.seat .rider{transform-box:fill-box}
+/* cờ kéo sau xe */
+.bus-flag{flex:1;min-width:0;display:flex;align-items:center;margin-right:-4px;margin-top:6%;transform-origin:100% 50%;animation:flag-wave 1.6s ease-in-out infinite}
+.flag-rope{width:22px;height:14px;flex:none;order:2}
+.flag-cloth{flex:1;min-width:0;padding:5px 6px 5px 12px;background:#fff;border:1.5px solid #8c1226;color:#6d0a1a;font-size:11.5px;line-height:1.3;text-align:center;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,9px 50%);box-shadow:0 3px 8px -4px #43060f66;overflow-wrap:anywhere}
+.flag-cloth b{display:block;font-size:12.5px;color:#8c1226}
+.flag-cloth span{display:block}
+@keyframes flag-wave{50%{transform:skewY(-2.5deg) translateY(1px)}}
+/* cảnh lên xe */
+.bus-ride{position:relative;height:150px;margin:-6px -16px 6px;overflow:hidden;cursor:pointer}
+.ride-road{position:absolute;left:0;right:0;bottom:22px;border-top:2px dashed #e4c4c7}
+.ride-bus{position:absolute;left:50%;bottom:12px;width:min(330px,100%);transform:translateX(-50%);display:flex;align-items:center}
+.ride-bus .bus-svg{width:60%;flex:none}
+.driving .bus-flag{animation-duration:.35s}
+.ride-walker{position:absolute;left:0;bottom:20px;width:17px;transform:translateX(-60px)}
+.walker{display:block;width:100%;overflow:visible}
+.walker .lg1{animation:leg .36s ease-in-out infinite alternate;transform-origin:9px 30px}
+.walker .lg2{animation:leg .36s ease-in-out infinite alternate-reverse;transform-origin:13px 30px}
+@keyframes leg{from{transform:rotate(22deg)}to{transform:rotate(-22deg)}}
+.ride-walker{animation:bob .36s ease-in-out infinite alternate}
+@keyframes bob{to{margin-bottom:2px}}
+.ride-count{position:absolute;left:0;right:0;top:6px;font-size:var(--gb-text-small);color:#6d3540}
+.ride-count b{color:var(--color-primary);font-size:1.2em}
+.ride-count.go{font-weight:600;color:var(--color-primary);animation:rider-pop .5s cubic-bezier(.3,1.6,.5,1)}
+/* cô dâu buồn */
+.sad-bride{display:block;width:150px;margin:0 auto 6px}
+.sb-head{transform-origin:80px 100px;animation:sb-sway 3.2s ease-in-out infinite}
+@keyframes sb-sway{50%{transform:rotate(-4deg)}}
+.tear{animation:tear 1.8s ease-in infinite;opacity:0}
+.t2{animation-delay:.9s}
+@keyframes tear{0%{opacity:0;transform:translateY(0)}15%{opacity:1}100%{opacity:0;transform:translateY(22px)}}
+.sb-flowers{animation:none}
+@media (prefers-reduced-motion:reduce){.sb-head,.tear,.bus-flag,.ride-walker,.walker *,.bus-card.on .bus-pre .bus-svg{animation:none}.tear{opacity:1}}

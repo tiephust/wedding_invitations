@@ -126,10 +126,11 @@ window.CONFIG = {
   /* Xe đi chung: khách bấm "Có, cho tôi đi xe" ngay trong ô xác nhận, số chỗ = số người tham dự.
      Mỗi bên một trang tính riêng trong Google Sheet ("Nhà trai", "Nhà gái"), tổng số ở trang "Tổng hợp".
      Link gửi khách: .../wedding_invitations/trai/  và  .../wedding_invitations/gai/
-     note: giờ và điểm đón hiện dưới hình chiếc xe, ví dụ 'Xe đón 11:30 tại cổng công ty' ('' = ẩn) */
+     time / place: giờ và điểm xuất phát, in trên lá cờ xe kéo theo (ví dụ '11:30 · 27/12', 'Cổng công ty ABC')
+     note: dòng ghi chú thêm dưới hình xe ('' = ẩn) */
   bus: {
-    groom: { enabled: true, note: '' },
-    bride: { enabled: true, note: '' },
+    groom: { enabled: true, time: '9:00 · 17/12', place: 'Hồ Linh Đàm', note: '' },
+    bride: { enabled: true, time: '9:00 · 17/12', place: 'Hồ Linh Đàm', note: '' },
   },
   gift: {
     enabled: true,
