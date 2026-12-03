@@ -5,7 +5,7 @@ App.initRsvp = () => {
   const host = App.$('#rsvp'), note = App.$('#rsvp-message');
   if (!host) return;
   const C = window.CONFIG, q = new URLSearchParams(location.search);
-  const locked = { trai: 'groom', gai: 'bride' }[q.get('ben')];
+  const locked = { trai: 'groom', gai: 'bride', man: 'groom', woman: 'bride' }[q.get('ben') || q.get('house')];
   const me = App.store.me || {};
   const s = { attending: true, name: q.get('khach') || '', side: locked || App.currentSide || 'groom', count: 1, bus: false, ...me.rsvp };
   if (locked) s.side = locked;

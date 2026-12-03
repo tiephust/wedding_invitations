@@ -103,7 +103,7 @@
   App.renderEvents = (side) => C.invitation.events[side].map(eventBlock).join('');
 
   const info = () => {
-    const ben = { trai: 'groom', gai: 'bride' }[q.get('ben')];
+    const ben = { trai: 'groom', gai: 'bride', man: 'groom', woman: 'bride' }[q.get('ben') || q.get('house')];
     const first = ben || C.invitation.firstSide;
     const order = first === 'bride' ? ['bride', 'groom'] : ['groom', 'bride'];
     App.currentSide = first;
