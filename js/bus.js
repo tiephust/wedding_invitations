@@ -54,10 +54,12 @@
     <circle cx="13" cy="9.5" r=".95" fill="#2b1d1a"/><path d="M11.5,12 q1.6,1.2 3.2,0" stroke="#b5485a" stroke-width=".9" fill="none" stroke-linecap="round"/></svg>`;
 
   // lá cờ xe kéo theo: giờ + nơi xuất phát
+  App.busMap = (b) => b?.map || (b?.place ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(b.place) : '');
+  App.busWay = (b) => (App.busMap(b) ? `<a class="bus-way" href="${App.esc(App.busMap(b))}" target="_blank" rel="noopener">${App.icon('pin', 14)} Chỉ đường tới điểm đón</a>` : '');
   App.busFlag = (b) => {
-    const t = b?.time || '', p = b?.place || '';
-    return `<div class="bus-flag"><svg class="flag-rope" viewBox="0 0 40 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0,10 Q20,2 40,9" fill="none" stroke="#b98087" stroke-width="1.4"/></svg>
-      <div class="flag-cloth">${t || p ? `${t ? `<b>${App.esc(t)}</b>` : ''}${p ? `<span>${App.esc(p)}</span>` : ''}` : '<b>Đi ăn cưới thôi!</b>'}</div></div>`;
+    const t = b?.time || '', p = b?.place || '', url = App.busMap(b), tag = url ? 'a' : 'div';
+    return `<${tag} class="bus-flag"${url ? ` href="${App.esc(url)}" target="_blank" rel="noopener" title="Mở bản đồ"` : ''}><svg class="flag-rope" viewBox="0 0 40 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0,10 Q20,2 40,9" fill="none" stroke="#b98087" stroke-width="1.4"/></svg>
+      <div class="flag-cloth">${t || p ? `${t ? `<b>${App.esc(t)}</b>` : ''}${p ? `<span>${App.esc(p)}</span>` : ''}` : '<b>Đi ăn cưới thôi!</b>'}</div></${tag}>`;
   };
 
   App.busRide = (stage, riders, info) => {

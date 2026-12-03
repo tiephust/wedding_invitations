@@ -127,15 +127,16 @@ window.CONFIG = {
      Mỗi bên một trang tính riêng trong Google Sheet ("Nhà trai", "Nhà gái"), tổng số ở trang "Tổng hợp".
      Link gửi khách: .../wedding_invitations/trai/  và  .../wedding_invitations/gai/
      time / place: giờ và điểm xuất phát, in trên lá cờ xe kéo theo (ví dụ '11:30 · 27/12', 'Cổng công ty ABC')
+     map: link Google Maps điểm đón (bấm vào cờ hoặc nút "Chỉ đường" là mở); để '' thì tự tìm theo place
      note: dòng ghi chú thêm dưới hình xe ('' = ẩn) */
   bus: {
-    groom: { enabled: true, time: '9:00 · 17/12', place: 'Hồ Linh Đàm', note: '' },
-    bride: { enabled: true, time: '9:00 · 17/12', place: 'Hồ Linh Đàm', note: '' },
+    groom: { enabled: true, time: '9:00 · 17/12', place: 'Hồ Linh Đàm', map: '', note: '' },
+    bride: { enabled: true, time: '9:00 · 17/12', place: 'Hồ Linh Đàm', map: '', note: '' },
   },
   gift: {
     enabled: true,
     title: 'Hộp Mừng Cưới',
-    message: 'Sự có mặt có các bạn là niềm hạnh phúc và chúc phúc cho chúng hai vợ chồng mình.',
+    message: 'Sự có mặt có các bạn là niềm hạnh phúc và chúc phúc cho hai vợ chồng chúng mình.',
     groomQr: 'assets/images/qr-groom.png', // để '' nếu muốn ẩn
     brideQr: 'assets/images/qr-bride.png',
     // [chủ tài khoản, ngân hàng, số tài khoản] hiện dưới mã QR; để [] nếu muốn ẩn

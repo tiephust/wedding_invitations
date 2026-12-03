@@ -24,6 +24,7 @@ App.initRsvp = () => {
       <div class="bus-pre">${App.busFlag(b)}${App.busSvg(3)}</div>
       <div class="bus-q">Đi xe chung cùng ${App.esc(label(s.side))}?</div>
       ${b.note ? `<div class="bus-note">${App.esc(b.note)}</div>` : ''}
+      ${App.busWay(b)}
       <div class="bus-pick">
         <button type="button" data-a="bus" class="${s.bus ? 'active' : ''}">${App.icon('check', 14)} Có, cho tôi đi xe</button>
         <button type="button" data-a="self" class="${s.bus ? '' : 'active'}">Tôi tự đi</button></div>
@@ -41,6 +42,7 @@ App.initRsvp = () => {
         <h3>Hẹn gặp bạn trong ngày vui!</h3>
         <p>Đã xác nhận ${Number(s.count)} người tham dự${bus ? `, đi xe chung cùng ${App.esc(label(s.side))}` : ''}.</p>
         ${bus?.note ? `<p class="bus-note">${App.esc(bus.note)}</p>` : ''}
+        ${bus ? App.busWay(bus) : ''}
         <button type="button" class="rsvp-edit" data-a="edit">Sửa lại hồi âm</button>` : `
         ${App.sadBride()}
         <h3>Cô dâu buồn mất rồi…</h3>
@@ -50,7 +52,7 @@ App.initRsvp = () => {
       if (stage) {
         const go = () => { stop(); stop = App.busRide(stage, Number(s.count), bus); };
         go();
-        stage.addEventListener('click', go);
+        stage.addEventListener('click', (e) => { if (!e.target.closest('a')) go(); });
       }
       return;
     }

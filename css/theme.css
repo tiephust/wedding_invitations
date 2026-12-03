@@ -2370,3 +2370,6 @@
 @keyframes tear{0%{opacity:0;transform:translateY(0)}15%{opacity:1}100%{opacity:0;transform:translateY(22px)}}
 .sb-flowers{animation:none}
 @media (prefers-reduced-motion:reduce){.sb-head,.tear,.bus-flag,.ride-walker,.walker *,.bus-card.on .bus-pre .bus-svg{animation:none}.tear{opacity:1}}
+.bus-flag{color:inherit;text-decoration:none}
+a.bus-flag .flag-cloth span{text-decoration:underline;text-underline-offset:2px}
+.bus-way{display:flex;width:fit-content;align-items:center;gap:5px;margin:9px auto 0;color:var(--color-primary);font-size:var(--gb-text-small);text-decoration:underline;text-underline-offset:3px}
