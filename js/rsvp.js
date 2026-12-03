@@ -64,8 +64,8 @@ App.initRsvp = () => {
         ${bus?.note ? `<p class="bus-note">${App.esc(bus.note)}</p>` : ''}
         ${bus ? App.busWay(bus) : ''}
         <button type="button" class="rsvp-edit" data-a="edit">Sửa lại hồi âm</button>` : `
-        ${App.sadBride()}
-        <h3>Cô dâu buồn mất rồi…</h3>
+        ${s.side === 'groom' ? App.sadGroom() : App.sadBride()}
+        <h3>${s.side === 'groom' ? 'Chú rể' : 'Cô dâu'} buồn mất rồi…</h3>
         <p>Thật tiếc vì không gặp được bạn trong ngày vui.<br>Bạn vẫn có thể gửi lời chúc trong sổ lưu bút nhé!</p>
         <button type="button" class="rsvp-edit" data-a="edit">Đổi ý? Sửa lại hồi âm</button>`;
       mount(bus);

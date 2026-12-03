@@ -1,7 +1,8 @@
 /* HÌNH VẼ CHO Ô XÁC NHẬN (js/rsvp.js)
    App.busSvg(n)      xe hoa, n ghế đã có người ngồi
    App.busRide(el, k) cảnh: xe đã đầy nửa, k người đi bộ tới lên xe, xe chạy một vòng qua khung rồi đỗ lại
-   App.sadBride()     cô dâu buồn khi khách báo bận */
+   App.sadBride()     cô dâu buồn khi khách nhà gái báo bận
+   App.sadGroom()     chú rể buồn khi khách nhà trai báo bận */
 (function () {
   const SEATS = 6, SKIN = ['#f6d6bf', '#efc9ad', '#f3dcc9', '#e9bf9f'], HAIR = ['#2b1d1a', '#3b2620', '#1f1715', '#4a2e22'];
   const SHIRT = ['#e59aa5', '#7aa3c9', '#f2c66d', '#8fc1a1', '#b79ad6', '#f29b74', '#6f8fb0', '#e7a0c4'];
@@ -103,11 +104,16 @@
       count.classList.add('go');
       count.innerHTML = `Xe hoa xuất phát! <b>${riders}</b> người cùng đi đám cưới`;
       await new Promise((r) => setTimeout(r, 500));
-      // chạy vụt qua phải, vòng lại từ bên trái rồi đỗ
-      const W = stage.offsetWidth;
-      spin(2600);
+      // chạy vụt sang phải, rồi chéo từ trái dưới lên phải trên (qua giữa thì to hơn), vào lại từ trái rồi đỗ
+      const W = stage.offsetWidth, H = stage.offsetHeight;
+      spin(4400);
       stage.classList.add('driving');
-      await bus.animate([{ translate: '0 0' }, { translate: `${W}px 0` }], { duration: 1100, easing: 'cubic-bezier(.55,0,.8,.4)' }).finished;
+      await bus.animate([{ translate: '0 0' }, { translate: `${W}px 0` }], { duration: 900, easing: 'cubic-bezier(.55,0,.8,.4)' }).finished;
+      await bus.animate([
+        { translate: `${-W}px ${H * 0.7}px`, scale: '1', rotate: '-14deg' },
+        { translate: '0 0', scale: '1.2', rotate: '-14deg' },
+        { translate: `${W}px ${-H * 0.7}px`, scale: '1', rotate: '-14deg' },
+      ], { duration: 1900, easing: 'cubic-bezier(.3,.1,.7,.9)' }).finished;
       await bus.animate([{ translate: `${-W}px 0` }, { translate: '0 0' }], { duration: 1500, easing: 'cubic-bezier(.2,.6,.3,1)' }).finished;
       stage.classList.remove('driving');
       bus.animate([{ rotate: '0deg' }, { rotate: '-1.5deg' }, { rotate: '0deg' }], { duration: 400, transformOrigin: '80% 90%' });
@@ -139,5 +145,29 @@
       <path d="M0,0 L-2,22 M2,0 L3,21 M-3,0 L-7,20" stroke="#7a9a6a" stroke-width="1.6"/>
       <circle cx="-5" cy="-4" r="5" fill="#fff" stroke="#e7d5d3"/><circle cx="5" cy="-5" r="5" fill="#f2c9c6"/><circle cx="0" cy="-10" r="5" fill="#fff" stroke="#e7d5d3"/><circle cx="1" cy="-3" r="4" fill="#e0475f"/>
       <path d="M-12,4 q-3,4 -1,8" stroke="#f2c9c6" stroke-width="2" fill="none"/>
+    </g></svg>`;
+
+  App.sadGroom = () => `<svg class="sad-bride sad-groom" viewBox="0 0 160 168" aria-hidden="true">
+    <path d="M36,160 Q38,118 80,110 Q122,118 124,160 Z" fill="#2b2f3a"/>
+    <path d="M67,112 L80,142 L93,112 Z" fill="#fff"/>
+    <path d="M67,112 L80,142 L60,126 Z M93,112 L80,142 L100,126 Z" fill="#1d2029"/>
+    <circle cx="80" cy="149" r="2" fill="#4a4f5c"/><circle cx="80" cy="156" r="2" fill="#4a4f5c"/>
+    <path d="M80,118 l-10,-5.5 v11z M80,118 l10,-5.5 v11z" fill="#a3162d"/><circle cx="80" cy="118" r="2.6" fill="#7a0d1f"/>
+    <g transform="translate(106 130)"><path d="M0,2 l-2,9" stroke="#7a9a6a" stroke-width="1.4"/>
+      <circle cx="-3" cy="0" r="3.4" fill="#fff" stroke="#e7d5d3"/><circle cx="3" cy="-1" r="3.4" fill="#f2c9c6"/><circle cx="0" cy="-1" r="2.4" fill="#e0475f"/></g>
+    <rect x="73" y="98" width="14" height="16" rx="4" fill="#f4d6c2"/>
+    <g class="sb-head">
+      <circle cx="45" cy="76" r="6.5" fill="#efc9ad"/><circle cx="115" cy="76" r="6.5" fill="#efc9ad"/>
+      <circle cx="80" cy="72" r="36" fill="#f7dcc9"/>
+      <path d="M44,70 Q41,33 80,32 Q119,33 116,70 Q113,51 98,46 Q86,55 66,50 Q52,54 44,70Z" fill="#2b1d1a"/>
+      <path d="M56,42 Q70,22 100,30 Q92,35 86,43 Q74,38 56,42Z" fill="#3b2620"/>
+      <path d="M57,63 L69,58.5 M91,58.5 L103,63" stroke="#2b1d1a" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="65" cy="73" r="5.4" fill="#2b1d1a"/><circle cx="95" cy="73" r="5.4" fill="#2b1d1a"/>
+      <circle cx="66.8" cy="71" r="2" fill="#fff"/><circle cx="96.8" cy="71" r="2" fill="#fff"/>
+      <path d="M59,79 q6,3 12,0 M89,79 q6,3 12,0" stroke="#9ed4f0" stroke-width="2" fill="none" stroke-linecap="round" opacity=".9"/>
+      <ellipse cx="57" cy="86" rx="5.5" ry="3" fill="#f4a1a8" opacity=".4"/><ellipse cx="103" cy="86" rx="5.5" ry="3" fill="#f4a1a8" opacity=".4"/>
+      <path d="M71,96 Q80,88 89,96" stroke="#8c3a44" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <path class="tear t1" d="M96,81 q-3.5,5.5 0,7.5 q3.5,-2 0,-7.5z" fill="#8fd0f2"/>
+      <path class="tear t2" d="M64,81 q-3.5,5.5 0,7.5 q3.5,-2 0,-7.5z" fill="#8fd0f2"/>
     </g></svg>`;
 })();

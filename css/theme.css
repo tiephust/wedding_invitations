@@ -2377,7 +2377,7 @@ a.bus-flag .flag-cloth span{text-decoration:underline;text-underline-offset:2px}
 .bus3d-slot{position:relative;height:150px;margin:-4px 0 4px;cursor:pointer}
 .bus3d-slot.ride{height:190px;margin:4px -6px 10px}
 .bus3d{position:absolute;z-index:2;inset:-34px -28px;pointer-events:none}
-.bus3d.ride{inset:-80px -48px}
+.bus3d.ride{inset:-110px -48px}
 .bus3d canvas{display:block;width:100%;height:100%}
 .bus3d-slot .ride-count{top:-4px;z-index:3}
 .bus3d-slot .ride-count{position:absolute;left:0;right:0}

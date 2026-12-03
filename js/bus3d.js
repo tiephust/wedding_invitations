@@ -3,7 +3,8 @@
      .el                 khối chứa canvas, gắn vào chỗ trống .bus3d-slot
      .setInfo(bus)       giờ + nơi xuất phát in lên lá cờ vải kéo sau xe
      .idle(excited)      xe đỗ, nửa xe có người; excited = khách vừa chọn đi xe
-     .ride(n, onCount)   n người đi bộ tới lên xe -> xe lao ra phía người xem -> vòng về chỗ cũ
+     .ride(n, onCount)   n người đi bộ tới lên xe -> xe chạy sang phải ra khỏi khung -> chạy chéo từ trái dưới
+                         lên phải trên (qua giữa khung thì to hơn) -> vào lại từ trái, chạy sang phải rồi đỗ
    Không có WebGL thì trả null, ô xác nhận dùng hình 2D trong js/bus.js. */
 (function () {
   const SEATS = 6, PRE = 3;
@@ -208,18 +209,14 @@
     let t = 0, last = 0, raf = 0, visible = false, dead = false, excited = 0, speed = 0, wheelA = 0;
     let ride = null; // { n, start, boarded, onCount, phase }
     const PARK = new T.Vector3(0, 0, 0);
-    // đường lao ra phía người xem (lớn dần, ra khỏi khung bên phải) rồi vòng về từ bên trái phía xa
-    const outPath = new T.CatmullRomCurve3([new T.Vector3(0, 0, 0), new T.Vector3(2.2, 0, 0.6), new T.Vector3(4.6, 0, 3), new T.Vector3(6.5, 0, 7.5)]);
-    const backPath = new T.CatmullRomCurve3([new T.Vector3(-13, 0, 1.2), new T.Vector3(-7, 0, 0.6), new T.Vector3(-2.5, 0, 0.1), new T.Vector3(0, 0, 0)]);
-    const place = (curve, p) => {
-      const pos = curve.getPointAt(clamp(p)), tan = curve.getTangentAt(clamp(p, 0.001, 0.999));
-      bus.position.copy(pos); bus.rotation.y = Math.atan2(-tan.z, tan.x);
-    };
+    // đường chéo: vào từ góc trái dưới, qua giữa khung (chỗ đỗ), ra góc phải trên
+    const DIAG_A = new T.Vector3(-11, -3.4, 0), DIAG_B = new T.Vector3(11, 3.4, 0), DIAG_TILT = Math.atan2(6.8, 22);
+    const park = () => { bus.position.copy(PARK); bus.rotation.set(0, 0, 0); bus.scale.setScalar(1); };
 
     function startRide(n, onCount) {
       walkers.forEach((w) => scene.remove(w.g)); walkers.length = 0;
       seats.forEach((s, i) => { s.on = i < PRE; s.p.scale.setScalar(s.on ? 1.3 : 0.001); });
-      bus.position.copy(PARK); bus.rotation.y = 0;
+      park();
       const show = Math.min(n, 8);
       for (let i = 0; i < show; i++) {
         const w = makeWalker(i);
@@ -281,13 +278,23 @@
         } else if (ride.phase === 'honk') {
           if (rt - ride.at > 0.9) { ride.phase = 'out'; ride.at = rt; }
         } else if (ride.phase === 'out') {
-          const p = clamp((rt - ride.at) / 1.7);
-          place(outPath, easeIn(p)); target = 3 + p * 9;
-          if (p >= 1) { ride.phase = 'back'; ride.at = rt; }
+          // chạy thẳng sang phải, ra khỏi khung
+          const p = clamp((rt - ride.at) / 1.1);
+          bus.position.set(easeIn(p) * 12, 0, 0); target = 3 + p * 8;
+          if (p >= 1) { ride.phase = 'diag'; ride.at = rt; }
+        } else if (ride.phase === 'diag') {
+          // chéo từ trái dưới lên phải trên, mũi xe ngóc lên; qua giữa khung thì to hơn một chút
+          const p = clamp((rt - ride.at) / 2.3), q = (p + ease(p)) / 2;
+          bus.position.lerpVectors(DIAG_A, DIAG_B, q);
+          bus.rotation.set(0, 0, DIAG_TILT);
+          bus.scale.setScalar(1 + 0.22 * Math.sin(Math.PI * q));
+          target = 8;
+          if (p >= 1) { ride.phase = 'back'; ride.at = rt; park(); }
         } else if (ride.phase === 'back') {
-          const p = clamp((rt - ride.at) / 2.4);
-          place(backPath, easeOut(p)); target = 9 * (1 - p) + 0.5;
-          if (p >= 1) { ride.phase = 'park'; ride.at = rt; bus.position.copy(PARK); bus.rotation.y = 0; }
+          // vào lại từ bên trái, chạy sang phải rồi dừng ở chỗ đỗ
+          const p = clamp((rt - ride.at) / 2.2);
+          bus.position.set(-13 * (1 - easeOut(p)), 0, 0); target = 9 * (1 - p) + 0.5;
+          if (p >= 1) { ride.phase = 'park'; ride.at = rt; park(); }
         } else if (ride.phase === 'park') {
           if (rt - ride.at > 0.6) ride = null;
         }
@@ -371,7 +378,7 @@
       },
       idle(on) {
         if (ride) return;
-        bus.position.copy(PARK);
+        park();
         seats.forEach((s, i) => { s.on = i < PRE; s.pop = 0; s.p.scale.setScalar(s.on ? 1.3 : 0.001); s.p.position.y = 1.2; });
         if (on) excited = 1;
       },
