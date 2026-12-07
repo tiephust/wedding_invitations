@@ -130,8 +130,8 @@ window.CONFIG = {
      map: link Google Maps điểm đón (bấm vào cờ hoặc nút "Chỉ đường" là mở); để '' thì tự tìm theo place
      note: dòng ghi chú thêm dưới hình xe ('' = ẩn) */
   bus: {
-    groom: { enabled: true, time: '9:00 · 17/12', place: 'Hồ Linh Đàm', map: '', note: '' },
-    bride: { enabled: true, time: '9:00 · 17/12', place: 'Hồ Linh Đàm', map: '', note: '' },
+    groom: { enabled: true, time: '15:30 · Thứ 7, 26/12', place: 'Đại học Y Hà Nội', map: 'https://www.google.com/maps?q=Tr%C6%B0%E1%BB%9Dng+%C4%90%E1%BA%A1i+h%E1%BB%8Dc+Y+H%C3%A0+N%E1%BB%99i+(HMU),+1+T%C3%B4n+Th%E1%BA%A5t+T%C3%B9ng,+Kim+Li%C3%AAn,+H%C3%A0+N%E1%BB%99i&ftid=0x3135ac7c33fd6323:0x930d205cf25ff492', note: '' },
+    bride: { enabled: true, time: '15:30 · Thứ 7, 26/12', place: '165 Cầu Giấy', map: 'https://maps.app.goo.gl/ynYBzWNwh4Ymtv1EA', note: '' },
   },
   gift: {
     enabled: true,
